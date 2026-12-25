@@ -1,0 +1,85 @@
+name: Source regression tests
+
+'on':
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  offline-fixtures:
+    # Only the public repository uses standard free hosted CI.
+    if: ${{ github.event.repository.private == false }}
+    runs-on: macos-26
+    timeout-minutes: 10
+    steps:
+      - name: Check out exact revision
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up tested Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.15.2'
+          architecture: arm64
+      - name: Run offline fictional fixtures
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+          NO_PROXY: 'localhost,127.0.0.1,::1'
+          no_proxy: 'localhost,127.0.0.1,::1'
+        run: |
+          python -VV
+          python -B - <<'PY'
+          import ipaddress
+          import socket
+          import sys
+          import unittest
+
+          # Test HTTP servers use loopback only. Keep unexpected external
+          # DNS/connect attempts visible even if tested code catches the error.
+          blocked = []
+
+          def local_host(host):
+              if host is None or host in ("localhost", b"localhost"):
+                  return True
+              try:
+                  return ipaddress.ip_address(host).is_loopback
+              except (ValueError, TypeError):
+                  return False
+
+          def require_local(host):
+              if not local_host(host):
+                  blocked.append(True)
+                  raise AssertionError("Unexpected non-loopback network request")
+
+          original_getaddrinfo = socket.getaddrinfo
+          original_connect = socket.socket.connect
+          original_connect_ex = socket.socket.connect_ex
+
+          def getaddrinfo(host, *args, **kwargs):
+              require_local(host)
+              return original_getaddrinfo(host, *args, **kwargs)
+
+          def connect(self, address):
+              if self.family in (socket.AF_INET, socket.AF_INET6):
+                  require_local(address[0])
+              return original_connect(self, address)
+
+          def connect_ex(self, address):
+              if self.family in (socket.AF_INET, socket.AF_INET6):
+                  require_local(address[0])
+              return original_connect_ex(self, address)
+
+          socket.getaddrinfo = getaddrinfo
+          socket.socket.connect = connect
+          socket.socket.connect_ex = connect_ex
+          suite = unittest.defaultTestLoader.discover("tests")
+          result = unittest.TextTestRunner(verbosity=2).run(suite)
+          print(f"Non-loopback connection attempts: {len(blocked)}")
+          if result.testsRun < 91 or result.skipped or blocked or not result.wasSuccessful():
+              sys.exit("Source test gate failed: missing, failing, skipped, or networked tests.")
+          PY
