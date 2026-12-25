@@ -1,0 +1,1065 @@
+{
+  "schema": 1,
+  "stage": "actual-frozen-local-review-pre-resource-seal",
+  "python": "3.15.2",
+  "pyinstaller": "6.22.3",
+  "backend_sha256": "13bdb6a9053d0cd4d0407cbbdab7763aa7e21375470dc5fc7decb42b0bbaf74c",
+  "backend_loads": [
+    "/usr/lib/libSystem.B.dylib",
+    "/usr/lib/libz.1.dylib"
+  ],
+  "wrapper_loads": [
+    "/System/Library/Frameworks/AppKit.framework/Versions/C/AppKit",
+    "/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation",
+    "/System/Library/Frameworks/Security.framework/Versions/A/Security",
+    "/System/Library/Frameworks/WebKit.framework/Versions/A/WebKit",
+    "/usr/lib/libSystem.B.dylib",
+    "/usr/lib/libobjc.A.dylib",
+    "/usr/lib/swift/libswiftCore.dylib",
+    "/usr/lib/swift/libswiftCoreFoundation.dylib",
+    "/usr/lib/swift/libswiftCoreImage.dylib",
+    "/usr/lib/swift/libswiftDarwin.dylib",
+    "/usr/lib/swift/libswiftDispatch.dylib",
+    "/usr/lib/swift/libswiftIOKit.dylib",
+    "/usr/lib/swift/libswiftMetal.dylib",
+    "/usr/lib/swift/libswiftOSLog.dylib",
+    "/usr/lib/swift/libswiftObjectiveC.dylib",
+    "/usr/lib/swift/libswiftQuartzCore.dylib",
+    "/usr/lib/swift/libswiftSpatial.dylib",
+    "/usr/lib/swift/libswiftUniformTypeIdentifiers.dylib",
+    "/usr/lib/swift/libswiftXPC.dylib",
+    "/usr/lib/swift/libswift_Builtin_float.dylib",
+    "/usr/lib/swift/libswiftos.dylib",
+    "/usr/lib/swift/libswiftsimd.dylib"
+  ],
+  "archive_members": [
+    {
+      "name": "struct",
+      "kind": "m",
+      "size": 292
+    },
+    {
+      "name": "pyimod01_archive",
+      "kind": "m",
+      "size": 5035
+    },
+    {
+      "name": "pyimod02_importers",
+      "kind": "m",
+      "size": 32409
+    },
+    {
+      "name": "pyimod03_ctypes",
+      "kind": "m",
+      "size": 6656
+    },
+    {
+      "name": "pyiboot01_bootstrap",
+      "kind": "s",
+      "size": 2049
+    },
+    {
+      "name": "pyi_rth_inspect",
+      "kind": "s",
+      "size": 2921
+    },
+    {
+      "name": "proseform_public",
+      "kind": "s",
+      "size": 39982
+    },
+    {
+      "name": "Python.framework/Versions/3.15/Python",
+      "kind": "b",
+      "size": 7987904,
+      "sha256": "251708474f5e5dba1960ae4f207b5178c1587b073ee1a510353e239ce0261dc9",
+      "loads": [
+        "/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation",
+        "/usr/lib/libSystem.B.dylib",
+        "@rpath/Python"
+      ],
+      "architecture": "arm64",
+      "component": "CPython 3.15.2"
+    },
+    {
+      "name": "libcrypto.3.dylib",
+      "kind": "b",
+      "size": 4955792,
+      "sha256": "104695d7f8d13e4cc1c9b37dfc957d19ecb30f2e30bdfd7f65e6ef616b3eb92e",
+      "loads": [
+        "/usr/lib/libSystem.B.dylib",
+        "@rpath/libcrypto.3.dylib"
+      ],
+      "architecture": "arm64",
+      "component": "OpenSSL 3.5.9"
+    },
+    {
+      "name": "libssl.3.dylib",
+      "kind": "b",
+      "size": 1014192,
+      "sha256": "41e416bc5c3d9cf19ad727d7af1dcd312f5e6ed981316d248d560d1497636d6e",
+      "loads": [
+        "/usr/lib/libSystem.B.dylib",
+        "@rpath/libcrypto.3.dylib",
+        "@rpath/libssl.3.dylib"
+      ],
+      "architecture": "arm64",
+      "component": "OpenSSL 3.5.9"
+    },
+    {
+      "name": "libzstd.1.dylib",
+      "kind": "b",
+      "size": 2013856,
+      "sha256": "7dcec2cb84502a9b9674e1f4e9cb04b767fb11de59567199c027e145ceae7361",
+      "loads": [
+        "/usr/lib/libSystem.B.dylib",
+        "@rpath/libzstd.1.dylib"
+      ],
+      "architecture": "arm64",
+      "component": "Zstandard 1.5.7"
+    },
+    {
+      "name": "python3.15/lib-dynload/_bisect.cpython-315-darwin.so",
+      "kind": "b",
+      "size": 54080,
+      "sha256": "b26b0353aa8fd1133bf4bd9e35d9e872ebe4ee8133670cff56e80ee67dd2a71d",
+      "loads": [
+        "/usr/lib/libSystem.B.dylib"
+      ],
+      "architecture": "arm64",
+      "component": "CPython 3.15.2 extension"
+    },
+    {
+      "name": "python3.15/lib-dynload/_blake2.cpython-315-darwin.so",
+      "kind": "b",
+      "size": 73920,
+      "sha256": "2b8c15429ed419ff9e0bee43245de777eb527a7a89c7bd7d51a37088ba2082bb",
+      "loads": [
+        "/usr/lib/libSystem.B.dylib"
+      ],
+      "architecture": "arm64",
+      "component": "CPython 3.15.2 extension"
+    },
+    {
+      "name": "python3.15/lib-dynload/_bz2.cpython-315-darwin.so",
+      "kind": "b",
+      "size": 56672,
+      "sha256": "15430bd1b64d08880637d0a20e040a111788e53e1adf4646066e3a8b20f87f9b",
+      "loads": [
+        "/usr/lib/libSystem.B.dylib",
+        "/usr/lib/libbz2.1.0.dylib"
+      ],
+      "architecture": "arm64",
+      "component": "CPython 3.15.2 extension"
+    },
+    {
+      "name": "python3.15/lib-dynload/_codecs_cn.cpython-315-darwin.so",
+      "kind": "b",
+      "size": 169280,
+      "sha256": "0f80f5e720247603f655def10e1c367bf7776c7596a60050b437d6fbe3bc662f",
+      "loads": [
+        "/usr/lib/libSystem.B.dylib"
+      ],
+      "architecture": "arm64",
+      "component": "CPython 3.15.2 extension"
+    },
+    {
+      "name": "python3.15/lib-dynload/_codecs_hk.cpython-315-darwin.so",
+      "kind": "b",
+      "size": 168848,
+      "sha256": "e0f0de96ea0e0c94578a38ec810ff688688b2cf88c1a60b3d97e45890b38dcde",
+      "loads": [
+        "/usr/lib/libSystem.B.dylib"
+      ],
+      "architecture": "arm64",
+      "component": "CPython 3.15.2 extension"
+    },
+    {
+      "name": "python3.15/lib-dynload/_codecs_iso2022.cpython-315-darwin.so",
+      "kind": "b",
+      "size": 57952,
+      "sha256": "8e9db1371a9ad705de14d793fa864364280a8792d1f0ab71c14069086bf22a7d",
+      "loads": [
+        "/usr/lib/libSystem.B.dylib"
+      ],
+      "architecture": "arm64",
+      "component": "CPython 3.15.2 extension"
+    },
+    {
+      "name": "python3.15/lib-dynload/_codecs_jp.cpython-315-darwin.so",
+      "kind": "b",
+      "size": 285296,
+      "sha256": "ec6202ddf383e30099c69507a4358dd9d0cdca9bc25e22c0268583f8eb9c5dc8",
+      "loads": [
+        "/usr/lib/libSystem.B.dylib"
+      ],
+      "architecture": "arm64",
+      "component": "CPython 3.15.2 extension"
+    },
+    {
+      "name": "python3.15/lib-dynload/_codecs_kr.cpython-315-darwin.so",
+      "kind": "b",
+      "size": 152720,
+      "sha256": "91d1becaf2650f0be7408fbea996cbbf14ebef083b3b7c0290cebf1d7c9d7c16",
+      "loads": [
+        "/usr/lib/libSystem.B.dylib"
+      ],
+      "architecture": "arm64",
+      "component": "CPython 3.15.2 extension"
+    },
+    {
+      "name": "python3.15/lib-dynload/_codecs_tw.cpython-315-darwin.so",
+      "kind": "b",
+      "size": 151888,
+      "sha256": "ae1ece2e3e5c9b27383a8a8cb288cbc6447ba225f451e076f3b73a8b520f9d61",
+      "loads": [
+        "/usr/lib/libSystem.B.dylib"
+      ],
+      "architecture": "arm64",
+      "component": "CPython 3.15.2 extension"
+    },
+    {
+      "name": "python3.15/lib-dynload/_csv.cpython-315-darwin.so",
+      "kind": "b",
+      "size": 76304,
+      "sha256": "297f55d159b22f913c989f7dcafb88b56d049386eb6a72f1594b24cbca36c319",
+      "loads": [
+        "/usr/lib/libSystem.B.dylib"
+      ],
+      "architecture": "arm64",
+      "component": "CPython 3.15.2 extension"
+    },
+    {
+      "name": "python3.15/lib-dynload/_ctypes.cpython-315-darwin.so",
+      "kind": "b",
+      "size": 186672,
+      "sha256": "7aa248c11891c220a7e4a0608b02ee5bae8fd885ceeac68fa011146120bd404c",
+      "loads": [
+        "/usr/lib/libSystem.B.dylib",
+        "/usr/lib/libffi.dylib"
+      ],
+      "architecture": "arm64",
+      "component": "CPython 3.15.2 extension"
+    },
+    {
+      "name": "python3.15/lib-dynload/_decimal.cpython-315-darwin.so",
+      "kind": "b",
+      "size": 379696,
+      "sha256": "7ba8d3065165284b548d93ecdfa9fbd919da1ea3327116648764c4713e24f5af",
+      "loads": [
+        "/usr/lib/libSystem.B.dylib"
+      ],
+      "architecture": "arm64",
+      "component": "CPython 3.15.2 extension"
+    },
+    {
+      "name": "python3.15/lib-dynload/_elementtree.cpython-315-darwin.so",
+      "kind": "b",
+      "size": 125344,
+      "sha256": "a1d1b19df6c364625d7f94f8b92dfd3ef54cc1d4ca72eebfd301f5b110ce06ec",
+      "loads": [
+        "/usr/lib/libSystem.B.dylib"
+      ],
+      "architecture": "arm64",
+      "component": "CPython 3.15.2 extension"
+    },
+    {
+      "name": "python3.15/lib-dynload/_hashlib.cpython-315-darwin.so",
+      "kind": "b",
+      "size": 88960,
+      "sha256": "99c53432117c79028cbf5ee1462fcc5a2de1ba0006b141d59a597e4b1a89f23a",
+      "loads": [
+        "/usr/lib/libSystem.B.dylib",
+        "@rpath/libcrypto.3.dylib"
+      ],
+      "architecture": "arm64",
+      "component": "CPython 3.15.2 extension"
+    },
+    {
+      "name": "python3.15/lib-dynload/_heapq.cpython-315-darwin.so",
+      "kind": "b",
+      "size": 53664,
+      "sha256": "40a84f14d96084c82a7f550bc767c084b1c0d8c6476de3524650016dac0bc56a",
+      "loads": [
+        "/usr/lib/libSystem.B.dylib"
+      ],
+      "architecture": "arm64",
+      "component": "CPython 3.15.2 extension"
+    },
+    {
+      "name": "python3.15/lib-dynload/_hmac.cpython-315-darwin.so",
+      "kind": "b",
+      "size": 131376,
+      "sha256": "9a2109809d05ed0ea56a81832bc7820f82445dbcd63575ae2ac162e6ce1dd3bc",
+      "loads": [
+        "/usr/lib/libSystem.B.dylib"
+      ],
+      "architecture": "arm64",
+      "component": "CPython 3.15.2 extension"
+    },
+    {
+      "name": "python3.15/lib-dynload/_json.cpython-315-darwin.so",
+      "kind": "b",
+      "size": 76016,
+      "sha256": "d582ab17f0df5a96fa10ff3d5429b0b75c45136b97a585f8fc32b60dc3874bde",
+      "loads": [
+        "/usr/lib/libSystem.B.dylib"
+      ],
+      "architecture": "arm64",
+      "component": "CPython 3.15.2 extension"
+    },
+    {
+      "name": "python3.15/lib-dynload/_lzma.cpython-315-darwin.so",
+      "kind": "b",
+      "size": 256784,
+      "sha256": "66bf1b332e9b208e06776ad06ce8f16283c7fab5f308ef65e26025782d3f9274",
+      "loads": [
+        "/usr/lib/libSystem.B.dylib"
+      ],
+      "architecture": "arm64",
+      "component": "CPython 3.15.2 extension"
+    },
+    {
+      "name": "python3.15/lib-dynload/_math_integer.cpython-315-darwin.so",
+      "kind": "b",
+      "size": 54912,
+      "sha256": "8ec976a1e5e6c88b89e9f6171b318dbd29fb2cb3a6040fa8c5bea70dad1ad310",
+      "loads": [
+        "/usr/lib/libSystem.B.dylib"
+      ],
+      "architecture": "arm64",
+      "component": "CPython 3.15.2 extension"
+    },
+    {
+      "name": "python3.15/lib-dynload/_md5.cpython-315-darwin.so",
+      "kind": "b",
+      "size": 55696,
+      "sha256": "1384af27a0b0c7b0ff559f33b9b66d5390a749181706d3da324f710f65dcdc5a",
+      "loads": [
+        "/usr/lib/libSystem.B.dylib"
+      ],
+      "architecture": "arm64",
+      "component": "CPython 3.15.2 extension"
+    },
+    {
+      "name": "python3.15/lib-dynload/_multibytecodec.cpython-315-darwin.so",
+      "kind": "b",
+      "size": 83744,
+      "sha256": "40b0289747f8d77ee56ca852777547640529f6e639d827c4dc6cb153f8c23208",
+      "loads": [
+        "/usr/lib/libSystem.B.dylib"
+      ],
+      "architecture": "arm64",
+      "component": "CPython 3.15.2 extension"
+    },
+    {
+      "name": "python3.15/lib-dynload/_pickle.cpython-315-darwin.so",
+      "kind": "b",
+      "size": 160000,
+      "sha256": "9fa49bfa07b8aa50375df335df31ba58315c50a234f31ef7c10f3a730adc2a9b",
+      "loads": [
+        "/usr/lib/libSystem.B.dylib"
+      ],
+      "architecture": "arm64",
+      "component": "CPython 3.15.2 extension"
+    },
+    {
+      "name": "python3.15/lib-dynload/_posixsubprocess.cpython-315-darwin.so",
+      "kind": "b",
+      "size": 55504,
+      "sha256": "9fd70deb087176b352d7132f8eccd6722ff996e70c7f73a0d5de9aca6a9dfb38",
+      "loads": [
+        "/usr/lib/libSystem.B.dylib"
+      ],
+      "architecture": "arm64",
+      "component": "CPython 3.15.2 extension"
+    },
+    {
+      "name": "python3.15/lib-dynload/_random.cpython-315-darwin.so",
+      "kind": "b",
+      "size": 55328,
+      "sha256": "6ab0bf2a0bc347f20d7358389c211e6fde411f9a7c1434d1a198063e1176dea8",
+      "loads": [
+        "/usr/lib/libSystem.B.dylib"
+      ],
+      "architecture": "arm64",
+      "component": "CPython 3.15.2 extension"
+    },
+    {
+      "name": "python3.15/lib-dynload/_scproxy.cpython-315-darwin.so",
+      "kind": "b",
+      "size": 53824,
+      "sha256": "35edf8573ce0e8e5431e723f1415fc3098eaaadf6d4f0508ccfd8a9753b56811",
+      "loads": [
+        "/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation",
+        "/System/Library/Frameworks/SystemConfiguration.framework/Versions/A/SystemConfiguration",
+        "/usr/lib/libSystem.B.dylib"
+      ],
+      "architecture": "arm64",
+      "component": "CPython 3.15.2 extension"
+    },
+    {
+      "name": "python3.15/lib-dynload/_sha1.cpython-315-darwin.so",
+      "kind": "b",
+      "size": 55456,
+      "sha256": "4c231d2da568d327016d0733c21c502027cb3a75a58128a48709aa0182d1cf8b",
+      "loads": [
+        "/usr/lib/libSystem.B.dylib"
+      ],
+      "architecture": "arm64",
+      "component": "CPython 3.15.2 extension"
+    },
+    {
+      "name": "python3.15/lib-dynload/_sha2.cpython-315-darwin.so",
+      "kind": "b",
+      "size": 74784,
+      "sha256": "399280df28f6dc78bed834d927ab023e54552c8349f17c76552ddf7a37bbb26c",
+      "loads": [
+        "/usr/lib/libSystem.B.dylib"
+      ],
+      "architecture": "arm64",
+      "component": "CPython 3.15.2 extension"
+    },
+    {
+      "name": "python3.15/lib-dynload/_sha3.cpython-315-darwin.so",
+      "kind": "b",
+      "size": 59008,
+      "sha256": "9a65eac01468c514a7b78b03cc692c187a80dce6dd096ad35c346c22a81cc95c",
+      "loads": [
+        "/usr/lib/libSystem.B.dylib"
+      ],
+      "architecture": "arm64",
+      "component": "CPython 3.15.2 extension"
+    },
+    {
+      "name": "python3.15/lib-dynload/_socket.cpython-315-darwin.so",
+      "kind": "b",
+      "size": 124800,
+      "sha256": "a2e5ce28a8d64692b9fe0bb0bc743941fb6f86ba9f510d3c4c9665a287d4d5bb",
+      "loads": [
+        "/usr/lib/libSystem.B.dylib"
+      ],
+      "architecture": "arm64",
+      "component": "CPython 3.15.2 extension"
+    },
+    {
+      "name": "python3.15/lib-dynload/_ssl.cpython-315-darwin.so",
+      "kind": "b",
+      "size": 225264,
+      "sha256": "b6feb13ebc8bc18e90166bac3ca2d2db36da56e9e929ec92c18fe84be95953fa",
+      "loads": [
+        "/usr/lib/libSystem.B.dylib",
+        "@rpath/libcrypto.3.dylib",
+        "@rpath/libssl.3.dylib"
+      ],
+      "architecture": "arm64",
+      "component": "CPython 3.15.2 extension"
+    },
+    {
+      "name": "python3.15/lib-dynload/_statistics.cpython-315-darwin.so",
+      "kind": "b",
+      "size": 51104,
+      "sha256": "d231813b2f25fb5fb097a3a38637a288aeaa79edfaf4f161e73e0aa56a334f9f",
+      "loads": [
+        "/usr/lib/libSystem.B.dylib"
+      ],
+      "architecture": "arm64",
+      "component": "CPython 3.15.2 extension"
+    },
+    {
+      "name": "python3.15/lib-dynload/_struct.cpython-315-darwin.so",
+      "kind": "b",
+      "size": 86944,
+      "sha256": "2939b0d28315efaf246f17c70836f570b7494bb10a3421eebf3aa0618eb998e2",
+      "loads": [
+        "/usr/lib/libSystem.B.dylib"
+      ],
+      "architecture": "arm64",
+      "component": "CPython 3.15.2 extension"
+    },
+    {
+      "name": "python3.15/lib-dynload/_uuid.cpython-315-darwin.so",
+      "kind": "b",
+      "size": 50928,
+      "sha256": "57a4f97b0ecb7ef995c2b3fb4eecc338fc9025975e32b19973e99cf8c2d2a301",
+      "loads": [
+        "/usr/lib/libSystem.B.dylib"
+      ],
+      "architecture": "arm64",
+      "component": "CPython 3.15.2 extension"
+    },
+    {
+      "name": "python3.15/lib-dynload/_zstd.cpython-315-darwin.so",
+      "kind": "b",
+      "size": 85504,
+      "sha256": "86287f7da36247eaf1e2a7beb7407f196e929451f16a0076d38c60b90e239613",
+      "loads": [
+        "/usr/lib/libSystem.B.dylib",
+        "@rpath/libzstd.1.dylib"
+      ],
+      "architecture": "arm64",
+      "component": "CPython 3.15.2 extension"
+    },
+    {
+      "name": "python3.15/lib-dynload/array.cpython-315-darwin.so",
+      "kind": "b",
+      "size": 105040,
+      "sha256": "43b3b8e01fc71c93dab42c746920181a6211f96ea143522ab8a4fc9fb8a74187",
+      "loads": [
+        "/usr/lib/libSystem.B.dylib"
+      ],
+      "architecture": "arm64",
+      "component": "CPython 3.15.2 extension"
+    },
+    {
+      "name": "python3.15/lib-dynload/binascii.cpython-315-darwin.so",
+      "kind": "b",
+      "size": 92688,
+      "sha256": "9b918a98407dcd0f38a76f2660e5bf11713efe43aa8bd57d39f375a2b726a25f",
+      "loads": [
+        "/usr/lib/libSystem.B.dylib",
+        "/usr/lib/libz.1.dylib"
+      ],
+      "architecture": "arm64",
+      "component": "CPython 3.15.2 extension"
+    },
+    {
+      "name": "python3.15/lib-dynload/fcntl.cpython-315-darwin.so",
+      "kind": "b",
+      "size": 54448,
+      "sha256": "e7786594b611513412afc8eafcef5468836b2c3142b869d5d93a039bc55c2972",
+      "loads": [
+        "/usr/lib/libSystem.B.dylib"
+      ],
+      "architecture": "arm64",
+      "component": "CPython 3.15.2 extension"
+    },
+    {
+      "name": "python3.15/lib-dynload/grp.cpython-315-darwin.so",
+      "kind": "b",
+      "size": 54352,
+      "sha256": "2096a1126d6e82048fb93e30f3b18877e9624daf8139ca855184d51923017517",
+      "loads": [
+        "/usr/lib/libSystem.B.dylib"
+      ],
+      "architecture": "arm64",
+      "component": "CPython 3.15.2 extension"
+    },
+    {
+      "name": "python3.15/lib-dynload/math.cpython-315-darwin.so",
+      "kind": "b",
+      "size": 97952,
+      "sha256": "ccc4ae1bdfbf7401ad63df6bc4f78ffed288e7c98b531f8f8009decb95b95688",
+      "loads": [
+        "/usr/lib/libSystem.B.dylib"
+      ],
+      "architecture": "arm64",
+      "component": "CPython 3.15.2 extension"
+    },
+    {
+      "name": "python3.15/lib-dynload/pyexpat.cpython-315-darwin.so",
+      "kind": "b",
+      "size": 252736,
+      "sha256": "c138c1eab85b609c9e0c099e9eaf077893948578a75b44ef7098ebab3046977d",
+      "loads": [
+        "/usr/lib/libSystem.B.dylib"
+      ],
+      "architecture": "arm64",
+      "component": "CPython 3.15.2 extension"
+    },
+    {
+      "name": "python3.15/lib-dynload/resource.cpython-315-darwin.so",
+      "kind": "b",
+      "size": 54576,
+      "sha256": "462bcdc708b376eb206ca3b08e7be60cbb6f7c0f93ee766413e23fada15e17f4",
+      "loads": [
+        "/usr/lib/libSystem.B.dylib"
+      ],
+      "architecture": "arm64",
+      "component": "CPython 3.15.2 extension"
+    },
+    {
+      "name": "python3.15/lib-dynload/select.cpython-315-darwin.so",
+      "kind": "b",
+      "size": 77952,
+      "sha256": "c13506a72835037e1a65d30b948457fcc1c846be87a36976c05b9630a469551e",
+      "loads": [
+        "/usr/lib/libSystem.B.dylib"
+      ],
+      "architecture": "arm64",
+      "component": "CPython 3.15.2 extension"
+    },
+    {
+      "name": "python3.15/lib-dynload/unicodedata.cpython-315-darwin.so",
+      "kind": "b",
+      "size": 770928,
+      "sha256": "91d14c030bc6310a6af75c961209f9fa849e90b84deef296d1d22d3d3c32fbf3",
+      "loads": [
+        "/usr/lib/libSystem.B.dylib"
+      ],
+      "architecture": "arm64",
+      "component": "CPython 3.15.2 extension"
+    },
+    {
+      "name": "python3.15/lib-dynload/zlib.cpython-315-darwin.so",
+      "kind": "b",
+      "size": 82320,
+      "sha256": "ffa6d6f8972297e34c5e586b4211d726cc748682910c7f4bd910b1f56e5ee622",
+      "loads": [
+        "/usr/lib/libSystem.B.dylib",
+        "/usr/lib/libz.1.dylib"
+      ],
+      "architecture": "arm64",
+      "component": "CPython 3.15.2 extension"
+    },
+    {
+      "name": "Python",
+      "kind": "n",
+      "size": 38
+    },
+    {
+      "name": "Python.framework/Python",
+      "kind": "n",
+      "size": 24
+    },
+    {
+      "name": "Python.framework/Resources",
+      "kind": "n",
+      "size": 27
+    },
+    {
+      "name": "Python.framework/Versions/Current",
+      "kind": "n",
+      "size": 5
+    },
+    {
+      "name": "Python.framework/Versions/3.15/Resources/Info.plist",
+      "kind": "x",
+      "size": 973
+    },
+    {
+      "name": "astra-collection.json",
+      "kind": "x",
+      "size": 68228
+    },
+    {
+      "name": "astra.css",
+      "kind": "x",
+      "size": 84388
+    },
+    {
+      "name": "astra.js",
+      "kind": "x",
+      "size": 72483
+    },
+    {
+      "name": "base_library.zip",
+      "kind": "x",
+      "size": 1424882
+    },
+    {
+      "name": "proseform.html",
+      "kind": "x",
+      "size": 721821
+    },
+    {
+      "name": "proseform_demo_assets.json",
+      "kind": "x",
+      "size": 17731
+    },
+    {
+      "name": "public-native-edition.json",
+      "kind": "x",
+      "size": 51
+    },
+    {
+      "name": "PYZ.pyz",
+      "kind": "z",
+      "size": 2250277
+    }
+  ],
+  "base_library_members": [
+    "_collections_abc.pyc",
+    "_weakrefset.pyc",
+    "abc.pyc",
+    "codecs.pyc",
+    "collections/__init__.pyc",
+    "copyreg.pyc",
+    "encodings/__init__.pyc",
+    "encodings/_win_cp_codecs.pyc",
+    "encodings/aliases.pyc",
+    "encodings/ascii.pyc",
+    "encodings/base64_codec.pyc",
+    "encodings/big5.pyc",
+    "encodings/big5hkscs.pyc",
+    "encodings/bz2_codec.pyc",
+    "encodings/charmap.pyc",
+    "encodings/cp037.pyc",
+    "encodings/cp1006.pyc",
+    "encodings/cp1026.pyc",
+    "encodings/cp1125.pyc",
+    "encodings/cp1140.pyc",
+    "encodings/cp1250.pyc",
+    "encodings/cp1251.pyc",
+    "encodings/cp1252.pyc",
+    "encodings/cp1253.pyc",
+    "encodings/cp1254.pyc",
+    "encodings/cp1255.pyc",
+    "encodings/cp1256.pyc",
+    "encodings/cp1257.pyc",
+    "encodings/cp1258.pyc",
+    "encodings/cp273.pyc",
+    "encodings/cp424.pyc",
+    "encodings/cp437.pyc",
+    "encodings/cp500.pyc",
+    "encodings/cp720.pyc",
+    "encodings/cp737.pyc",
+    "encodings/cp775.pyc",
+    "encodings/cp850.pyc",
+    "encodings/cp852.pyc",
+    "encodings/cp855.pyc",
+    "encodings/cp856.pyc",
+    "encodings/cp857.pyc",
+    "encodings/cp858.pyc",
+    "encodings/cp860.pyc",
+    "encodings/cp861.pyc",
+    "encodings/cp862.pyc",
+    "encodings/cp863.pyc",
+    "encodings/cp864.pyc",
+    "encodings/cp865.pyc",
+    "encodings/cp866.pyc",
+    "encodings/cp869.pyc",
+    "encodings/cp874.pyc",
+    "encodings/cp875.pyc",
+    "encodings/cp932.pyc",
+    "encodings/cp949.pyc",
+    "encodings/cp950.pyc",
+    "encodings/euc_jis_2004.pyc",
+    "encodings/euc_jisx0213.pyc",
+    "encodings/euc_jp.pyc",
+    "encodings/euc_kr.pyc",
+    "encodings/gb18030.pyc",
+    "encodings/gb2312.pyc",
+    "encodings/gbk.pyc",
+    "encodings/hex_codec.pyc",
+    "encodings/hp_roman8.pyc",
+    "encodings/hz.pyc",
+    "encodings/idna.pyc",
+    "encodings/iso2022_jp.pyc",
+    "encodings/iso2022_jp_1.pyc",
+    "encodings/iso2022_jp_2.pyc",
+    "encodings/iso2022_jp_2004.pyc",
+    "encodings/iso2022_jp_3.pyc",
+    "encodings/iso2022_jp_ext.pyc",
+    "encodings/iso2022_kr.pyc",
+    "encodings/iso8859_1.pyc",
+    "encodings/iso8859_10.pyc",
+    "encodings/iso8859_11.pyc",
+    "encodings/iso8859_13.pyc",
+    "encodings/iso8859_14.pyc",
+    "encodings/iso8859_15.pyc",
+    "encodings/iso8859_16.pyc",
+    "encodings/iso8859_2.pyc",
+    "encodings/iso8859_3.pyc",
+    "encodings/iso8859_4.pyc",
+    "encodings/iso8859_5.pyc",
+    "encodings/iso8859_6.pyc",
+    "encodings/iso8859_7.pyc",
+    "encodings/iso8859_8.pyc",
+    "encodings/iso8859_9.pyc",
+    "encodings/johab.pyc",
+    "encodings/koi8_r.pyc",
+    "encodings/koi8_t.pyc",
+    "encodings/koi8_u.pyc",
+    "encodings/kz1048.pyc",
+    "encodings/latin_1.pyc",
+    "encodings/mac_arabic.pyc",
+    "encodings/mac_croatian.pyc",
+    "encodings/mac_cyrillic.pyc",
+    "encodings/mac_farsi.pyc",
+    "encodings/mac_greek.pyc",
+    "encodings/mac_iceland.pyc",
+    "encodings/mac_latin2.pyc",
+    "encodings/mac_roman.pyc",
+    "encodings/mac_romanian.pyc",
+    "encodings/mac_turkish.pyc",
+    "encodings/mbcs.pyc",
+    "encodings/oem.pyc",
+    "encodings/palmos.pyc",
+    "encodings/ptcp154.pyc",
+    "encodings/punycode.pyc",
+    "encodings/quopri_codec.pyc",
+    "encodings/raw_unicode_escape.pyc",
+    "encodings/rot_13.pyc",
+    "encodings/shift_jis.pyc",
+    "encodings/shift_jis_2004.pyc",
+    "encodings/shift_jisx0213.pyc",
+    "encodings/tis_620.pyc",
+    "encodings/undefined.pyc",
+    "encodings/unicode_escape.pyc",
+    "encodings/utf_16.pyc",
+    "encodings/utf_16_be.pyc",
+    "encodings/utf_16_le.pyc",
+    "encodings/utf_32.pyc",
+    "encodings/utf_32_be.pyc",
+    "encodings/utf_32_le.pyc",
+    "encodings/utf_7.pyc",
+    "encodings/utf_8.pyc",
+    "encodings/utf_8_sig.pyc",
+    "encodings/uu_codec.pyc",
+    "encodings/zlib_codec.pyc",
+    "enum.pyc",
+    "functools.pyc",
+    "genericpath.pyc",
+    "heapq.pyc",
+    "io.pyc",
+    "keyword.pyc",
+    "linecache.pyc",
+    "locale.pyc",
+    "ntpath.pyc",
+    "operator.pyc",
+    "os.pyc",
+    "posixpath.pyc",
+    "re/__init__.pyc",
+    "re/_casefix.pyc",
+    "re/_compiler.pyc",
+    "re/_constants.pyc",
+    "re/_parser.pyc",
+    "reprlib.pyc",
+    "stat.pyc",
+    "traceback.pyc",
+    "types.pyc",
+    "warnings.pyc",
+    "weakref.pyc"
+  ],
+  "pyz_modules": [
+    "__future__",
+    "_aix_support",
+    "_ast_unparse",
+    "_colorize",
+    "_compat_pickle",
+    "_missing_stdlib_info",
+    "_opcode_metadata",
+    "_osx_support",
+    "_py_abc",
+    "_py_warnings",
+    "_pydatetime",
+    "_pydecimal",
+    "_strptime",
+    "_sysconfigdata__darwin_darwin",
+    "_threading_local",
+    "annotationlib",
+    "argparse",
+    "ast",
+    "base64",
+    "bisect",
+    "bz2",
+    "calendar",
+    "codeop",
+    "compression",
+    "compression._common",
+    "compression._common._streams",
+    "compression.zstd",
+    "compression.zstd._zstdfile",
+    "contextlib",
+    "contextvars",
+    "copy",
+    "csv",
+    "ctypes",
+    "ctypes._endian",
+    "ctypes._layout",
+    "dataclasses",
+    "datetime",
+    "decimal",
+    "difflib",
+    "dis",
+    "email",
+    "email._encoded_words",
+    "email._header_value_parser",
+    "email._parseaddr",
+    "email._policybase",
+    "email.base64mime",
+    "email.charset",
+    "email.contentmanager",
+    "email.encoders",
+    "email.errors",
+    "email.feedparser",
+    "email.generator",
+    "email.header",
+    "email.headerregistry",
+    "email.iterators",
+    "email.message",
+    "email.parser",
+    "email.policy",
+    "email.quoprimime",
+    "email.utils",
+    "fnmatch",
+    "fractions",
+    "ftplib",
+    "getopt",
+    "gettext",
+    "glob",
+    "gzip",
+    "hashlib",
+    "hmac",
+    "html",
+    "html.entities",
+    "http",
+    "http.client",
+    "http.cookiejar",
+    "http.server",
+    "importlib",
+    "importlib._abc",
+    "importlib._bootstrap",
+    "importlib._bootstrap_external",
+    "importlib.abc",
+    "importlib.machinery",
+    "importlib.metadata",
+    "importlib.metadata._adapters",
+    "importlib.metadata._collections",
+    "importlib.metadata._context",
+    "importlib.metadata._functools",
+    "importlib.metadata._itertools",
+    "importlib.metadata._meta",
+    "importlib.metadata._text",
+    "importlib.metadata._typing",
+    "importlib.readers",
+    "importlib.resources",
+    "importlib.resources._adapters",
+    "importlib.resources._common",
+    "importlib.resources._functional",
+    "importlib.resources._itertools",
+    "importlib.resources.abc",
+    "importlib.resources.readers",
+    "importlib.util",
+    "inspect",
+    "ipaddress",
+    "json",
+    "json.decoder",
+    "json.encoder",
+    "json.scanner",
+    "logging",
+    "lzma",
+    "mimetypes",
+    "netrc",
+    "numbers",
+    "opcode",
+    "pathlib",
+    "pathlib._os",
+    "pickle",
+    "platform",
+    "plistlib",
+    "pprint",
+    "proseform_app",
+    "proseform_backup",
+    "proseform_demo",
+    "proseform_folders",
+    "proseform_history",
+    "proseform_import",
+    "proseform_manuscript",
+    "proseform_model",
+    "proseform_policy",
+    "proseform_projects",
+    "proseform_public",
+    "proseform_publication",
+    "proseform_store",
+    "proseform_template",
+    "proseform_tools",
+    "proseform_trash",
+    "proseform_vision",
+    "py_compile",
+    "quopri",
+    "random",
+    "secrets",
+    "selectors",
+    "shutil",
+    "signal",
+    "socket",
+    "socketserver",
+    "ssl",
+    "statistics",
+    "string",
+    "stringprep",
+    "subprocess",
+    "sysconfig",
+    "tarfile",
+    "tempfile",
+    "textwrap",
+    "threading",
+    "token",
+    "tokenize",
+    "tracemalloc",
+    "typing",
+    "urllib",
+    "urllib.error",
+    "urllib.parse",
+    "urllib.request",
+    "urllib.response",
+    "uuid",
+    "writing_suggestions",
+    "xml",
+    "xml.etree",
+    "xml.etree.ElementInclude",
+    "xml.etree.ElementPath",
+    "xml.etree.ElementTree",
+    "xml.etree.cElementTree",
+    "xml.parsers",
+    "xml.parsers.expat",
+    "xml.sax",
+    "xml.sax._exceptions",
+    "xml.sax.expatreader",
+    "xml.sax.handler",
+    "xml.sax.saxutils",
+    "xml.sax.xmlreader",
+    "xml.utils",
+    "zipfile",
+    "zipfile._path",
+    "zipfile._path._functools",
+    "zipfile._path.glob"
+  ],
+  "notice_files": {
+    "Apache-2.0.txt": "7d5450cb2d142651b8afa315b5f238efc805dad827d91ba367d8516bc9d49e7a",
+    "HACL-MIT.txt": "328a079d376d3e1e966317c647906004d38d42b7624531456b90ae1b710ddc0c",
+    "KreMLin-MIT.txt": "febfb2e896cd9adf959fa5c4b03794fdd0f15845faab3f5db6ef8aaeb2759055",
+    "PyInstaller-6.22.3-COPYING.txt": "0598064c7d2718e38d7914a7d08343b2fa008e3bea9ebba2aa7a6ffa5900dd64",
+    "Python-3.15.2-Incorporated-Software.html": "0c86de2c5ca66fcb36c67236371ddd5622d89eca421fbd1afd886359ce68caa3",
+    "Python-3.15.2-LICENSE.txt": "b0e25a78cffb43f4d92de8b61ccfa1f1f98ecbc22330b54b5251e7b6ba010231",
+    "README.md": "f45ee4d730d12797b1bd321214d4145f5e97b50e95abfcbc15c3784e0df7a8f0",
+    "Zstandard-BSD.txt": "7055266497633c9025b777c78eb7235af13922117480ed5c674677adc381c9d8"
+  },
+  "unresolved": [],
+  "inspected_source_commit": "2042b01",
+  "wrapper_sha256_pre_resource_seal": "dda8286ed2a5ab02cb603ee0420597c0f8cfe66e05e14af553c35cdfd3e45174",
+  "wrapper_checksum_note": "Initial signed shell reference. Final containing-app signature may change its signature bytes; final signed checksum is held in separate stage receipt.",
+  "architecture": "arm64",
+  "packaging_analysis_origin_verified": "Actual Analysis-00.toc reports CPython 3.15 framework paths for Python native extensions and OpenSSL/Zstandard dylibs.",
+  "observed_components": {
+    "CPython": "3.15.2",
+    "PyInstaller": "6.22.3",
+    "OpenSSL": "3.5.9",
+    "Zstandard": "1.5.7",
+    "XZ liblzma static in Python extension": "5.2.3 per exact CPython installer recipe",
+    "HACL*": "bundled CPython 3.15.2 hash/HMAC implementation",
+    "libmpdecimal": "4.0.1 per exact build interpreter",
+    "expat": "2.9.0 per exact build interpreter",
+    "Unicode data": "17.0.0 per exact build interpreter",
+    "system libraries": "resolved macOS frameworks, dylibs and Swift overlays; not redistributed"
+  },
+  "distribution_status": "LOCAL_REVIEW_ONLY",
+  "release_gates_pending": [
+    "Developer ID Application signing identity and hardened-runtime signing",
+    "Apple notarization and Gatekeeper acceptance",
+    "Independent clean-machine compatibility and final security/export/supply-chain release review; dependency notice inventory is not legal clearance"
+  ],
+  "verified_public_assets": {
+    "proseform.html": "8f51ea357e2bfd5c11a1cc148c94061049e64218e320c8bcd66c23644d2a0217",
+    "astra.css": "7a9fd5ad90b02fc8844bab479e00450ee124d6d72e148c28771ae734d7e283ba",
+    "astra.js": "f3e8d153b8b12639b9e1794e030644f87b0e603dabd7bf7d74e1c772ee4d4137",
+    "astra-collection.json": "56c19b49bf33b7fb53ae30e2ec342e5dbdfe39d222be470bafae1fb2ec519636",
+    "proseform_demo_assets.json": "cc7627eefcae52d24e9d2d27577012684639ef58ab29294f16762a303e8d0bc7"
+  },
+  "native_marker": {
+    "format": 1,
+    "edition": "proseform-public-v2-mac"
+  }
+}

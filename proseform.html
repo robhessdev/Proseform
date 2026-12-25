@@ -11086,4 +11086,38 @@ dlg.addEventListener('keydown',e=>{
 </script>
 
 <!--astra-workspace-->
+<script>
+// Public Mac close is an explicit save handshake, not a native privilege or
+// an implicit unload. The shell closes its parent lease only on true.
+(() => {
+  let preparing=false;
+  window.__PROSEFORM_NATIVE_CANCEL_CLOSE__=()=>{document.documentElement.inert=false;};
+  window.__PROSEFORM_NATIVE_PREPARE_CLOSE__=async()=>{
+    if(!publicSourceMode||window.__PROSEFORM_NATIVE__!==true||preparing)return false;
+    preparing=true;
+    try{
+      if(conflict||pendingRecovery)throw new Error('Resolve the draft conflict or recovery copy before closing.');
+      if(!await save())throw new Error('Save the draft before closing. This window remains open.');
+      if(noteDialog.open && !noteSave.closableCleanly() && !await noteSave.flush(true))throw new Error('Finish or cancel the Storyboard note before closing.');
+      if(historyEventDialog.open && !historySave.closableCleanly())throw new Error('Finish or cancel the Timeline event before closing.');
+      if(visionBusy||visionAttaching||(reference.open&&referenceFingerprint()!==referenceBaseline))
+        throw new Error('Finish or cancel the image reference before closing.');
+      // The user may have typed while a planning save was awaited. Check
+      // the latest revision again and only then prevent another edit.
+      if(!await save()||dirty||conflict||pendingRecovery)throw new Error('Current writing is not fully saved.');
+      if(noteDialog.open && !noteSave.closableCleanly())throw new Error('Finish the current Storyboard note before closing.');
+      if(historyEventDialog.open && !historySave.closableCleanly())throw new Error('Finish the current Timeline event before closing.');
+      if(visionBusy||visionAttaching||(reference.open&&referenceFingerprint()!==referenceBaseline))throw new Error('Finish the current image reference before closing.');
+      if(noteDialog.open)noteDialog.close();
+      if(historyEventDialog.open)historyEventDialog.close();
+      if(reference.open)reference.close();
+      document.documentElement.inert=true;
+      return true;
+    }catch(error){
+      if(typeof flash==='function')flash(error.message||'Could not save. Proseform remains open.');
+      return false;
+    }finally{preparing=false;}
+  };
+})();
+</script>
 </html>
