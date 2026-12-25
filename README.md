@@ -4,6 +4,16 @@ Proseform is a local-first fiction writing workspace. Organize independent stori
 
 This is an early **source-only developer beta**, not a packaged Mac application or a finished production release. Keep an independent copy of important writing while trying it. The native Mac app, mobile apps and installers are not part of this release.
 
+## Preview
+
+Actual screenshots from the verified public source beta, using its fictional demonstration project and geometric placeholder imagery.
+
+![Writing in Proseform](docs/screenshots/demo-writing.png)
+
+| Storyboard | Timeline | Vision Board |
+|---|---|---|
+| ![Storyboard](docs/screenshots/demo-storyboard.png) | ![Timeline](docs/screenshots/demo-timeline.png) | ![Vision Board](docs/screenshots/demo-images.png) |
+
 ## Get started
 
 You need Python 3.10 or newer and a current desktop browser. The source launcher targets POSIX systems; see the tested-platform notes before assuming compatibility. No paid account, model weights or additional Python packages are needed for the basic writing experience.
