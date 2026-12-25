@@ -24,6 +24,24 @@ Actual 1440 × 900 desktop screenshots of the public source beta, using the fict
 | **Vision Board — image references** | **Awards — fictional milestone preview** |
 | ![Vision Board](docs/screenshots/demo-images.png) | ![Awards sample collection](docs/screenshots/demo-awards.png) |
 
+## V2 development preview
+
+These additional screenshots show the separate private Mac development edition, with its populated fictional demo. They communicate the direction of Proseform, **not the feature set of the public beta**. Music playback and visualizer, cloud AI integrations, and the illustrated award collection shown here are not included in the public source release. The Assist screenshot shows selection-based tools with AI off; it does not claim a live model response.
+
+![Writing with the optional Assist panel](docs/screenshots/v2-development/08-Writing-Assist.png)
+
+| Writing | Library |
+|---|---|
+| ![V2 writing workspace](docs/screenshots/v2-development/01-Writing.png) | ![V2 manuscript library](docs/screenshots/v2-development/02-Library.png) |
+| **Storyboard** | **Timeline** |
+| ![V2 illustrated story cards](docs/screenshots/v2-development/03-Storyboard.png) | ![V2 timeline](docs/screenshots/v2-development/04-Timeline.png) |
+| **Vision — Focus Music** | **Vision — Images** |
+| ![V2 music visualizer](docs/screenshots/v2-development/05-Vision-Focus-Music.png) | ![V2 image references](docs/screenshots/v2-development/06-Vision-Images.png) |
+
+**Vision — Awards** (sample designs, not earned achievements)
+
+![V2 illustrated award collection](docs/screenshots/v2-development/07-Vision-Awards.png)
+
 ## Get started
 
 Use Python 3.15.2 (the verified version) and a current desktop Chromium browser. Other Python versions and operating systems are unverified. No paid account, model weights or additional Python packages are needed for the basic writing experience.

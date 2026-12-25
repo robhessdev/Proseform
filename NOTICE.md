@@ -23,3 +23,5 @@ The original native Mac wrapper sources and build instructions are included. See
 ## Neutral demo imagery
 
 The included runtime demonstration and award images are newly constructed geometric placeholders, not copies of private artwork. The separate README screenshots show original illustrative scenery added as fictional demo references; those illustrations are not the default runtime assets. User-added images remain the user’s responsibility.
+
+The separately labeled `docs/screenshots/v2-development/` gallery reproduces owner-approved screenshots of the fictional private-edition demo. Visible original Sculta illustrations are shown for informational preview only; the underlying image files and private implementation are not distributed, and no additional license to the pictured artwork is granted by the MIT source license.
