@@ -22,6 +22,9 @@ from proseform_public import (NATIVE_EDITION,NATIVE_FRAME,NATIVE_MANIFEST,MARKER
 from proseform_store import LibraryLock
 
 SOURCE=Path(__file__).resolve().parents[1]
+# Match the native shell's real first-launch deadline (35 seconds). On hosted
+# macOS, the durable fixture seed can take longer than ten seconds.
+READY_TIMEOUT_SECONDS=35
 CHILD="""from pathlib import Path
 import sys
 from proseform_public import run_native
@@ -55,8 +58,11 @@ class NativeRuntimeTests(unittest.TestCase):
         return child,token,port,ident
 
     def read_ready(self,process):
-        self.assertTrue(select.select([process.stdout],[],[],10)[0],'Timed out waiting for native backend')
+        started=time.monotonic()
+        self.assertTrue(select.select([process.stdout],[],[],READY_TIMEOUT_SECONDS)[0],
+                        f'Timed out waiting for native backend after {READY_TIMEOUT_SECONDS}s (exit={process.poll()})')
         line=process.stdout.readline().decode().strip()
+        print(f'Native fixture readiness: {time.monotonic()-started:.2f}s',flush=True)
         match=re.fullmatch(r'PROSEFORM_READY http://127\.0\.0\.1:(\d+)/ ([0-9a-f]{32})',line)
         self.assertIsNotNone(match,'Missing native readiness record')
         return int(match.group(1)),match.group(2)
