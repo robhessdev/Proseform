@@ -1,0 +1,1003 @@
+.astra-bar,.astra-actions,.astra-bar nav,.astra-trail,.astra-path{display:flex;align-items:center;gap:6px;min-width:0}
+.astra-bar,.astra-trail{border-bottom:1px solid var(--line);flex:none;padding:8px 18px}
+.astra-brand{font:22px Georgia,serif;margin-right:24px}
+.astra-actions,.astra-count{margin-left:auto}
+.astra-path{flex:1}
+.astra-path button,.astra-back{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.astra-bar button,.astra-trail button{font:500 13px system-ui;border:0;background:none;padding:7px;color:var(--muted)}
+.astra-bar button:hover,.astra-trail button:hover,.astra-bar [aria-current]{color:var(--accent);background:var(--wash)}
+.astra-path button+button:before{content:'›';padding-right:12px;color:var(--muted)}
+.astra-trail .astra-name{color:var(--ink)}
+.astra-status.warning{background:#842c2c;color:white}
+.astra-scope{max-width:1240px;margin:14px auto;color:var(--accent);font-size:13px}
+.astra-picker{width:min(580px,90vw);border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:15px;padding:18px}
+.astra-picker::backdrop{background:#05081888;backdrop-filter:blur(6px)}
+.astra-picker input{width:100%;font:20px Georgia;padding:15px}
+.astra-picker small{display:block;color:var(--muted);white-space:pre-wrap;margin-top:5px}
+.astra-results{margin:12px 0;max-height:50vh;overflow:auto}
+.astra-results button{width:100%;text-align:left;border:0;background:none;padding:10px}
+.astra-results button:is(.chosen,:hover){background:var(--wash)}
+@media(max-width:800px){.astra-brand{display:none}.astra-bar{overflow:auto}.astra-bar nav{flex:none}}
+
+/* The writing desk */
+:root{--folio:Georgia,serif;--rule:color-mix(in srgb,var(--line) 65%,transparent);--tone:color-mix(in srgb,var(--accent) 12%,var(--panel));--edge:var(--accent)}
+:root[data-theme=ink]{--paper:#101721;--surface:#1a2330;--panel:#141d29;--ink:#f3efe8;--muted:#adbacb;--accent:#ebc58d;--wash:#303746;--on-accent:#231d15;--line:#354251;--accent-hover:#f5d7a7;--focus:#f3c786;--edge:#e0b779}
+:root:not([data-theme]){--paper:#eae5f0;--panel:#f2eef7;--surface:#fffdfd;--line:#dcd4e5;--ink:#352e42;--muted:#695e7a;--accent:#725092;--wash:#e9dff4;--edge:#88639f}
+html,body{height:100dvh;min-height:0;overflow:hidden}
+body{font-family:-apple-system,BlinkMacSystemFont,system-ui,sans-serif}
+button{cursor:pointer}
+.astra-icon{display:inline-flex;flex:none;align-items:center;justify-content:center;vertical-align:middle}
+.astra-icon svg{width:17px;height:17px}
+.astra-bar{height:60px;padding:0 24px;gap:20px;background:var(--paper)}
+.astra-brand{align-items:center;gap:10px;font:normal 24px var(--folio);letter-spacing:-.8px;margin-right:15px}
+.astra-brand .astra-icon{color:var(--accent);margin-right:9px}
+.astra-brand svg{width:29px;height:29px}
+.astra-bar button,.astra-trail button,.astra-sections button,.astra-tree button{display:flex;align-items:center;gap:7px;white-space:nowrap;border-radius:6px;line-height:1.35}
+.astra-bar button{padding:8px 13px;font-size:14px}
+.astra-bar nav{height:100%;gap:3px}
+.astra-bar nav button{height:100%;border-radius:0;position:relative}
+.astra-bar nav button:first-child{margin-right:15px}
+.astra-bar nav button:first-child:after{content:"";position:absolute;right:-8px;height:18px;border-right:1px solid var(--line)}
+.astra-bar nav [aria-current]{background:none;color:var(--accent);box-shadow:inset 0 -2px var(--accent)}
+.astra-bar kbd{font:11px system-ui;border:1px solid var(--line);border-radius:4px;padding:1px 4px}
+.astra-actions button[aria-expanded=true],.astra-actions button[aria-pressed=true]{color:var(--accent);background:var(--tone)}
+.astra-bar .astra-back{display:block;text-overflow:ellipsis}
+body:not([data-page=writing]) :is(.astra-assist,.astra-focus),#story-navigation{display:none}
+body #app.app{padding:0;gap:0;flex:1 1 0;min-height:0;flex-direction:row;overflow:hidden}
+#app .left,#app .writer,#app .editor-pane{min-height:0;max-height:none;height:auto;border:0;padding:0;margin:0;gap:0;border-radius:0}
+#app .left{flex:1;min-width:0}
+#app .writer{background:var(--surface);flex:1 1 0}
+#app .editor-pane{flex:1;min-width:0}
+#app.hide-left #contents,#app.hide-right .side,#contents>.pane-head{display:none!important}
+#app #contents,#app .side{flex:0 0 clamp(278px,22vw,338px);margin:0;border-radius:0;border:none;padding:0;background:var(--panel);min-height:0;height:auto;max-height:none}
+#app #contents{border-inline-end:1px solid var(--rule)}
+#app:not(.hide-left) #contents{display:flex;flex-direction:column}
+.astra-story{display:flex;flex:1;flex-direction:column;overflow:hidden;min-height:0}
+#contents[data-headings] .astra-story{flex:none}
+#contents .astra-cover{display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;text-align:left;gap:6px;min-height:145px;flex:none;padding:24px 21px 18px;position:relative;isolation:isolate;border-radius:0;border:0;overflow:hidden;color:white;background:#172437}
+.astra-art{position:absolute;z-index:-2;inset:0;width:100%;height:100%;pointer-events:none}
+.astra-cover:after{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(0deg,#09111f 2%,#0b1423c9 30%,transparent 77%)}
+.astra-cover strong{font:23px/1.14 var(--folio);letter-spacing:-.45px;overflow-wrap:anywhere}
+.astra-cover small,.astra-scope,.astra-inspector small{display:flex;align-items:center;gap:5px;font:600 10.5px/1.4 system-ui;text-transform:uppercase;letter-spacing:1.65px}
+.astra-cover small{color:#ffdbab}
+.astra-cover:hover small{color:white}
+.astra-sections,.astra-fold{display:flex;align-items:center}
+.astra-sections{padding:8px 16px 0;border-bottom:1px solid var(--rule);gap:14px}
+.astra-sections button,.astra-tree button,#app .contents-tools button{background:none;border:0;font:500 13px/1.4 system-ui;color:var(--muted);padding:10px 4px;box-shadow:none}
+.astra-sections button[aria-pressed=true]{border-radius:0;box-shadow:inset 0 -2px var(--edge);color:var(--accent)}
+.astra-add{margin-left:auto}
+.astra-tree{overflow:auto;scrollbar-width:thin;flex:1;padding:12px 13px 30px}
+.astra-group+.astra-group{margin-top:7px}
+.astra-tree .astra-fold button:first-child{flex:1;text-align:left;align-items:baseline;color:var(--ink);white-space:normal;min-width:0;overflow-wrap:anywhere;font-size:14px;font-weight:570;gap:6px;padding:8px 4px}
+.astra-fold button:last-child{padding:4px 7px}
+.astra-fold small{display:block;color:var(--accent);font:600 10px/1.45 system-ui;letter-spacing:1.35px;text-transform:uppercase;margin-bottom:3px}
+.astra-fold .astra-icon{position:relative;top:3px;color:var(--muted)}
+.astra-fold [aria-expanded=false] svg{transform:rotate(-90deg)}
+.astra-nested{margin-left:12px;padding-left:10px;border-left:1px solid var(--line)}
+.astra-nested .astra-nested{margin:0;padding-left:6px;border:none}
+.astra-nested .astra-fold button:first-child{font-size:13px;padding:5px 4px;color:var(--muted)}
+.astra-nested .astra-fold small{display:inline;color:inherit;font:inherit;letter-spacing:0;text-transform:none}
+.astra-nested .astra-fold small:after{content:"  ·  "}
+.astra-tree .astra-doc{padding:9px 10px;width:100%;font-size:13px;white-space:normal;text-align:left;overflow-wrap:anywhere;color:var(--ink);font-weight:430}
+.astra-doc .astra-icon{color:var(--muted)}
+.astra-tree button:hover,.astra-sections button:hover,#app .contents-tools button:hover{background:var(--wash);color:var(--ink)}
+.astra-tree button[aria-current]{background:var(--tone);color:var(--accent);box-shadow:inset 2px 0 var(--accent)}
+.astra-tree button[aria-current] .astra-icon{color:inherit}
+#app .contents-tools{padding:5px 14px;border-top:1px solid var(--rule)}
+#contents-list{padding:10px}
+.astra-trail{height:48px;padding:0 20px;gap:10px;border-bottom-color:var(--rule)}
+.astra-trail button{display:block;font-size:12.5px;font-weight:450;padding:5px}
+.astra-trail .astra-binder{color:var(--accent);padding:6px;display:flex}
+.astra-path{gap:0}
+.astra-path button{max-width:31%}
+.astra-path button+button:before{padding-right:10px}
+.astra-path button.astra-name{font-weight:550;flex-shrink:.4}
+.astra-trail .astra-count{font-variant-numeric:tabular-nums}
+.astra-status.saved:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#69b197;margin:0 7px 2px 0}
+#editor-sheet{padding:clamp(30px,6dvh,64px) clamp(22px,5vw,60px) 25dvh}
+#editor{font-size:19px;line-height:1.75;letter-spacing:.003em}
+#editor .auto-title{font-size:2.22rem;font-weight:normal;letter-spacing:-.02em}
+#editor .auto-chapter{font-size:1.38rem;font-weight:normal;font-style:italic;color:var(--accent)}
+#editor .scene-break{color:var(--accent)}
+#app #dock-drafts{background:var(--panel);padding:5px 54px 5px 16px;border-top:1px solid var(--rule);margin:0;min-height:42px;align-items:center}
+#app #dock-drafts button,#app #dock-drafts .tab{border:0;background:transparent;border-radius:5px;color:var(--muted);font-size:12px}
+#app #dock-drafts .tab.active{background:var(--wash);color:var(--ink)}
+#app #dock-drafts :is(button,.tab):hover{color:var(--accent);background:var(--wash)}
+#app #toggle-writing-toolbar{opacity:1;right:11px;bottom:6px;background:transparent;border:0}
+#app #dock-format{background:var(--panel);padding:6px 14px;margin:0}
+body #writing-toolbar{background:var(--paper);padding:4px 14px!important;border-top:1px solid var(--rule);position:relative}
+#writing-toolbar #writing-toolbar-controls{justify-content:center;width:100%!important;margin:0!important;gap:15px;min-height:36px}
+#writing-toolbar .toolbar-middle{display:flex;align-items:center;gap:9px;flex:none}
+#writing-toolbar .toolbar-history{width:auto;flex:none;gap:2px}
+#writing-toolbar .toolbar-history button{width:33px;min-width:0;flex:none;font-size:19px;padding:0}
+#writing-toolbar-controls :is(.toolbar-middle,.tool-navigation)>button,#writing-toolbar-controls .toolbar-history button,#writing-toolbar .astra-export{border:none;background:transparent;font-size:13px;color:var(--muted);padding:6px 11px}
+#writing-toolbar-controls button:hover,#writing-toolbar-controls button[aria-expanded=true]{color:var(--accent);background:var(--wash)}
+#app .side{flex-basis:302px;overflow:hidden}
+#app .side #panel{border:0;border-radius:0;min-height:0;height:100%;border-left:1px solid var(--rule);background:var(--panel)}
+.astra-inspector{margin:16px;padding-bottom:16px;border-bottom:1px solid var(--rule);overflow:auto;max-height:38%}
+.astra-inspector small{color:var(--accent);text-transform:none;letter-spacing:.25px}
+.astra-inspector blockquote{font:17px/1.55 var(--folio);margin:12px 0;overflow-wrap:anywhere}
+.astra-inspector p{color:var(--muted);font-size:12px;margin:0}
+#panel #more-suggestions{border:0;padding:12px;font-size:13px;color:var(--accent);background:var(--panel)}
+#panel #mode-title,#panel #output{padding-inline:16px;margin-inline:0}
+#panel .modes button{border-radius:7px}
+#app[data-quiet] :is(#contents,.side,#dock-drafts,#dock-format,#toggle-writing-toolbar,.astra-binder),body[data-page=writing]:has(#app[data-quiet]) :is(#writing-toolbar-controls,.astra-bar nav,.astra-assist){display:none!important}
+body[data-page=writing]:has(#app[data-quiet]) .astra-bar{height:42px;border:0;background:var(--surface)}
+body[data-page=writing]:has(#app[data-quiet]) .astra-trail{border:0}
+body main:is(#timeline-view,#history-view,#vision-view){height:auto;min-height:0;flex:1;padding-bottom:45px;background:var(--surface)}
+.astra-scope{margin-top:18px;margin-bottom:10px}
+body main :is(.timeline-header,.history-header,.vision-header){padding-bottom:22px;margin-bottom:24px}
+body main :is(.timeline-header,.history-header,.vision-header)>h1{font:normal 36px var(--folio)}
+#timeline-grid{gap:18px;counter-reset:beat}
+#timeline-grid .timeline-slot{counter-increment:beat}
+#timeline-grid .timeline-card{background:var(--panel);border:1px solid var(--rule);padding:19px;min-height:210px;border-radius:7px;gap:10px}
+#timeline-grid .timeline-card.green{border-left:4px solid #549473}
+#timeline-grid .timeline-card:before{content:counter(beat,decimal-leading-zero);color:var(--accent);font:italic 18px var(--folio)}
+#timeline-grid .timeline-card strong{font:normal 20px/1.23 var(--folio)}
+#timeline-grid .empty-slot{min-height:68px;border-radius:6px}
+#timeline-grid .empty-slot:not(:hover){opacity:.64}
+#vision-view :is(.vision-visuals,.vision-awards),#vision-view .vision-tile{background:var(--panel);border-radius:7px}
+@media(max-width:1210px){
+ .astra-bar{gap:8px;padding:0 15px}.astra-bar button{padding:8px 9px;font-size:13px}
+ .astra-bar .astra-brand{font-size:21px;margin-right:4px}
+ .astra-path button:first-child:not(:last-child){display:none}
+ #app:not(.hide-left) .side{position:absolute;z-index:10;right:0;top:60px;bottom:45px;width:min(326px,90vw);box-shadow:-10px 0 30px #0002}
+}
+@media(max-width:1030px){
+ .astra-bar .astra-brand{font-size:0;margin:0}.astra-brand .astra-icon{margin-right:0}
+ .astra-bar kbd{display:none}
+ #app #contents{flex-basis:260px}
+ .astra-path button:nth-last-child(n+3){display:none}
+ .astra-path button{max-width:48%}
+ #app #editor{font-size:18px}
+}
+@media(max-width:820px){
+ .astra-bar{overflow-x:auto}.astra-actions{flex:none}.astra-bar .astra-brand{display:none}
+ #app #contents,#app .side{position:absolute;z-index:9;left:0;top:60px;bottom:45px;width:min(316px,90vw);box-shadow:5px 0 30px #0003}
+ #app .side{right:0;left:auto}
+ .astra-trail{padding-inline:7px;gap:5px}.astra-path button:not(:last-child){display:none}.astra-path button:last-child{max-width:100%}
+ #writing-toolbar #writing-toolbar-controls{justify-content:safe center;gap:3px}
+}
+#writing-toolbar #writing-toolbar-controls .toolbar-history,#writing-toolbar #writing-toolbar-controls .toolbar-middle{flex:none}
+#writing-toolbar #writing-toolbar-controls .toolbar-history button{font-size:20px;min-width:34px;padding:0;line-height:1}
+#writing-toolbar .toolbar-history:before,#writing-toolbar .toolbar-history:after{display:none}
+#writing-toolbar #writing-toolbar-controls .tool-navigation{margin-right:auto}
+#writing-toolbar .astra-export{margin-left:auto;color:var(--accent)}
+#writing-toolbar #writing-toolbar-controls .toolbar-history{padding-right:15px;border-right:1px solid var(--line)}
+/* Story library */
+#pf-drive .pfd-sideRail{display:none}
+#pf-drive .pfd-brand .astra-icon svg{color:var(--accent)}
+#pf-drive .pfd-barEnd #pfd-close{display:flex;gap:8px;width:auto;margin-left:10px;padding:0 12px;color:var(--accent);font-size:13px;background:var(--tone)}
+#pf-drive .pfd-barEnd #pfd-close svg{width:16px}
+#pf-drive .pfd-barEnd #pfd-setup{width:auto;padding:0 10px}
+#pf-drive .pfd-brand{font:24px var(--folio);letter-spacing:-.8px}
+#pf-drive form.pfd-search{height:37px;border:0;background:var(--panel);border-radius:6px}
+#pf-drive .pfd-panel{border:0;border-radius:0;padding:24px clamp(20px,3.5vw,62px) 0;margin:0}
+#pf-drive .pfd-sidebar{background:var(--panel);border-right:1px solid var(--rule);padding:23px 16px}
+#pf-drive .pfd-sidebar-actions{margin:0 4px 24px}
+#pf-drive .pfd-sidebar-actions .pfd-new{border-radius:6px;padding:10px 20px;justify-content:center;width:100%;background:var(--accent);color:var(--on-accent);height:38px;font-weight:600}
+#pf-drive .pfd-project-title{font:20px/1.3 var(--folio);padding:10px}
+#pf-drive .pfd-project-title[aria-current]{background:var(--tone);color:var(--accent);box-shadow:none}
+#pf-drive .pfd-project-node{font-size:13px;min-height:36px;height:auto;padding-block:7px;gap:8px;padding-inline-start:calc(9px + 16px * var(--pfd-depth))}
+#pf-drive .pfd-project-node span{white-space:normal;text-align:left;overflow-wrap:anywhere}
+#pf-drive .pfd-project-tree ul ul button{color:var(--muted)}
+#pf-drive .pfd-project-tree ul ul button svg{width:12px}
+#pf-drive .pfd-project-tree ul>li>button[aria-current]{color:var(--accent);background:var(--tone)}
+#pf-drive .pfd-project-tree{max-height:45dvh}
+#pf-drive .pfd-project-tree>ul>li>button span{font-weight:560}
+#pf-drive .pfd-local{font-size:12px}
+#pf-drive .pfd-panel .pfd-pathline{min-height:38px}
+#pf-drive .pfd-crumbs button{font:500 15px system-ui;letter-spacing:0}
+#pf-drive .pfd-crumbs button:last-child{font:22px var(--folio)}
+#pf-drive .pfd-crumb-current{max-width:min(68%,460px)}
+#pf-drive .astra-jacket{position:relative;overflow:hidden;isolation:isolate;background:#142437;color:#fff7e7;padding:27px 34px;border-radius:9px}
+#pf-drive .astra-jacket .astra-art{width:min(100%,800px);height:100%;margin-left:auto}
+#pf-drive .astra-jacket:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#142437 10%,#142437ee 28%,#14243788 50%,transparent 82%)}
+#pf-drive .astra-jacket h1{font:normal clamp(27px,3vw,42px)/1.14 var(--folio);letter-spacing:-.9px;margin:6px 0 20px;max-width:84%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#pf-drive .astra-jacket small{font:600 11px system-ui;text-transform:uppercase;color:#efd09e;letter-spacing:1.8px;white-space:pre}
+#pf-drive .astra-jacket button{display:block;max-width:75%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#fff4e1;background:#10192766;border:1px solid #ffffff55;padding:8px 13px;font-size:13px}
+#pf-drive .astra-jacket button:hover{background:#172338}
+#pf-drive .astra-jacket button svg{width:16px;color:#ffdbab;margin-right:7px}
+#pf-drive .astra-create{display:flex;gap:8px;align-items:center;margin:0 0 14px}
+#pf-drive[data-front] .astra-create{margin:24px 0 14px}
+#pf-drive .astra-create h2{font:normal 25px var(--folio);margin:0 auto 0 0}
+#pf-drive .astra-create button{border:1px solid var(--line);padding:7px 15px;color:var(--accent);font-size:13px;border-radius:6px}
+#pf-drive:not([data-front]) .astra-create button:first-child{margin-right:auto;border:0;padding-left:0;max-width:45%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#pf-drive .pfd-filterline{min-height:39px;padding:0;gap:6px}
+#pf-drive .pfd-filterline button{border:0;padding-inline:8px}
+#pf-drive .pfd-filterline #pfd-storage{order:5;margin-left:auto;background:none;font-size:12px;color:var(--muted)}
+#pf-drive #pfd-storage svg{color:#6fb79e}
+#pf-drive .pfd-table th{letter-spacing:.08em;font-size:11px;text-transform:uppercase}
+#pf-drive .pfd-table th button{text-transform:uppercase;letter-spacing:inherit}
+#pf-drive .pfd-table td{border-color:var(--rule);height:71px;font-size:13px;font-variant-numeric:tabular-nums}
+#pf-drive .pfd-table .pfd-label{height:70px;gap:16px}
+#pf-drive .pfd-label span{font:normal 18px/1.3 var(--folio)}
+#pf-drive .pfd-label small{display:block;color:var(--muted);font:12px/1.4 system-ui;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#pf-drive .pfd-label svg{width:33px;height:39px;padding:7px;color:var(--accent);background:var(--tone);border-left:2px solid var(--accent);border-radius:2px 5px 5px 2px}
+#pf-drive .pfd-label .pfd-docicon{background:var(--panel);color:var(--muted);border-color:var(--muted)}
+#pf-drive .pfd-table tr:nth-child(3n+2) .pfd-foldericon{color:#80b4b3;border-color:currentColor;background:#629d9b20}
+#pf-drive .pfd-table tr:nth-child(3n) .pfd-foldericon{color:#b49acc;border-color:currentColor;background:#947bc222}
+#pf-drive .pfd-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,246px),1fr));gap:18px}
+#pf-drive .pfd-card{padding:18px;gap:8px}
+#pf-drive .pfd-card .pfd-label{height:auto}
+#pf-drive .pfd-card .pfd-label span{white-space:normal;overflow-wrap:anywhere}
+#pf-drive .pfd-card .pfd-label small{display:none}
+#pf-drive .pfd-card .pfd-tile{font:13px system-ui;min-height:36px;background:none;border:0;padding:5px 0}
+@media(min-width:511px){
+ #pf-drive[open]{grid-template:60px minmax(0,1fr)/clamp(244px,22vw,338px) minmax(0,1fr)}
+ #pf-drive .pfd-bar{grid-template-columns:clamp(244px,22vw,338px) minmax(100px,1fr) auto}
+}
+@media(max-width:1050px){
+ #pf-drive .pfd-panel{padding:16px 20px 0}
+ #pf-drive .pfd-sidebar{padding:16px 10px}
+ #pf-drive .astra-jacket{padding:16px 22px}
+ #pf-drive .astra-jacket h1{font-size:28px;margin-bottom:12px}
+ #pf-drive .pfd-filterline #pfd-storage{font-size:11px;padding:0}
+ #pf-drive .pfd-label span{font-size:16px}
+ #pf-drive .pfd-table .pfd-namecol{width:58%}
+}
+@media(max-width:850px),(max-height:590px){
+ #pf-drive .astra-jacket{display:none}
+ #pf-drive[data-front] .astra-create{margin:0 0 8px;padding:0}
+ #pf-drive .pfd-barEnd #pfd-close span{display:none}
+ #pf-drive .pfd-brand{font-size:18px}
+}
+.astra-pair{display:flex;align-items:center;min-width:0}
+.astra-tree .astra-peek{display:flex;padding:6px;color:var(--muted);opacity:.6}
+.astra-tree .astra-peek:hover,.astra-tree .astra-peek:focus-visible{color:var(--accent);opacity:1}
+.astra-tree .astra-peek svg{width:15px;height:15px}
+#app .side:has(.astra-reader:not([hidden])){flex-basis:clamp(305px,24vw,390px)}
+.astra-reader{display:flex;flex-flow:column;height:100%;width:100%;min-height:0}
+.astra-reader-head{display:flex;gap:9px;align-items:center;padding:8px 16px;height:48px;border-bottom:1px solid var(--line);color:var(--accent)}
+.astra-reader-head small{font:600 11px system-ui;letter-spacing:1.1px;text-transform:uppercase}
+.astra-reader-head button{margin-left:auto;font-size:18px;padding:2px 7px;background:none;border:none}
+.astra-reader-body{overflow:auto;flex:1;padding:22px;overflow-wrap:anywhere}
+.astra-reader-body h2{font:normal 22px/1.3 var(--folio);margin-bottom:18px}
+.astra-reader-body p{white-space:pre-wrap;font:16px/1.7 var(--folio);color:var(--ink)}
+.astra-reader>button{margin:12px;color:var(--accent);font-size:13px}
+#vision-view .vision-grid{margin-block:16px 40px;gap:18px;grid-template-columns:repeat(auto-fill,minmax(min(100%,268px),1fr))}
+#vision-view .vision-tile:not(:has(img)){padding:19px;border-top-width:2px;min-height:165px}
+#vision-view .vision-note-title,#timeline-grid .card-name{font:normal 20px/1.3 var(--folio)}
+#vision-view .vision-caption,#timeline-grid .card-description{font:14px/1.55 system-ui}
+#history-view #history-viewport{max-width:1240px;margin:auto}
+#history-view .history-event{background:var(--panel);border-color:var(--line);border-left-color:var(--accent)}
+#history-view .history-event .event-year{color:var(--accent)}
+#history-view .history-event .event-name{font:16px/1.2 var(--folio)}
+#astra-export-dialog{width:min(480px,94vw);padding:0;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);max-height:90dvh;overflow:auto}
+#astra-export-dialog::backdrop{background:#050d195c;backdrop-filter:blur(4px)}
+#astra-export-dialog #export-card{position:static;border:none;width:100%;padding:24px;max-height:none;box-shadow:none}
+#export-card h2{font:23px var(--folio);letter-spacing:0;text-transform:none;color:var(--ink);overflow-wrap:anywhere}
+#export-card .row{flex-wrap:wrap;font-size:13px}
+#export-card .row button:first-child{margin-right:auto}
+#export-card .status{margin-block:12px;line-height:1.55}
+#restore{z-index:15;border-top:2px solid var(--accent);flex-wrap:wrap}
+#writing-toolbar #strip-status:not(:empty){text-align:center;color:var(--accent);padding:6px}
+@media(max-width:1210px){
+}
+@media(max-width:820px){
+ #app:not(.hide-left) .side:has(.astra-reader:not([hidden])){position:absolute}
+}
+#pf-drive #pfd-close span{max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#pf-drive #pfd-close:has(span) svg{display:none}
+#pf-drive[data-front] .pfd-pathline{display:none}
+#pf-drive .astra-create .pfd-view{margin-left:15px}
+#pf-drive .astra-create .pfd-segment button{padding:0;border:0;color:var(--muted)}
+#pf-drive .astra-create .pfd-segment button[aria-pressed=true]{color:var(--accent)}
+#pf-drive .astra-create .pfd-info{padding:0;border:0;color:var(--muted)}
+#pf-drive .astra-create h2{min-width:0}
+#pf-drive .astra-create h2 span{display:none}
+#pf-drive[data-opening] .astra-front{visibility:hidden}
+#app .astra-path button{flex-shrink:1}
+#app .astra-path button:last-child{flex-shrink:.35;max-width:100%}
+#app:not(.hide-right):not(.hide-left) .astra-path button:nth-last-child(n+3){display:none}
+#app:not(.hide-right):not(.hide-left) .astra-path button:nth-last-child(2):before{display:none}
+#app #dock-drafts :is(#toggle-draft-tabs,#merge-docs){font-size:12px}
+#app #dock-drafts .tab{font-size:13px}
+#app #dock-drafts .tab.active{box-shadow:inset 0 -2px var(--edge)}
+@media(max-width:1210px){
+ #pf-drive #pfd-close span{max-width:135px}
+ #app .astra-path button:nth-child(2):before{display:none}
+ #app:not(.hide-right):not(.hide-left) .side{position:static;flex:0 0 280px;box-shadow:none}
+ #app:not(.hide-right) #contents{display:none!important}
+}
+@media(max-width:1030px){
+ #app .astra-path button:nth-last-child(2):before{display:none}
+ #pf-drive .pfd-table .pfd-ownercol{width:14%}
+}
+@media(max-width:850px),(max-height:590px){
+ #pf-drive .astra-create h2{display:block;font-size:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+ #pf-drive .astra-create h2 span{display:block;font-size:17px;overflow:hidden;text-overflow:ellipsis}
+ #pf-drive #pfd-close:has(span) svg{display:block}
+ #pf-drive .astra-create .pfd-view{margin-left:0}
+}
+@media(max-width:820px){
+ #app:not(.hide-right):not(.hide-left) .side{position:absolute}
+ #app .astra-path button:last-child:before{display:none}
+}
+#suggestion-library{background:var(--panel);border-radius:9px;padding:clamp(16px,3cqw,30px)}
+#suggestion-library .library-header h2{font:normal 25px var(--folio)}
+#suggestion-library h3{font-size:13px;color:var(--accent)}
+#suggestion-library .library-tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;counter-reset:pin}
+#suggestion-library .library-tools button{font-size:13px;min-height:38px;border-radius:6px;background:var(--surface);text-align:left;padding:7px 10px;overflow-wrap:anywhere}
+#suggestion-library .library-tools button:hover{background:var(--wash)}
+#suggestion-library #library-pinned button:before{counter-increment:pin;content:counter(pin,decimal-leading-zero);margin-right:10px;color:var(--accent);font:italic 14px var(--folio)}
+#suggestion-library #library-tools{min-height:0}
+#suggestion-library .library-tools button:disabled{opacity:.65;background:transparent;border-style:dashed}
+#suggestion-library #library-status{line-height:1.55}
+
+/* The top rail owns navigation. The narrow second row belongs to the draft. */
+body .astra-bar{height:49px;gap:13px;padding:0 18px}
+body .astra-brand{display:flex;margin:0 4px 0 0}
+.astra-doorway{display:block;flex:none;border-radius:7px}
+#app .astra-trail{height:39px;gap:6px;padding-inline:14px}
+#app .astra-trail #toggle-writing-toolbar{position:static;display:grid;place-items:center;height:27px;width:27px;flex:none;opacity:1;padding:0;color:var(--muted)}
+#app .astra-trail #toggle-writing-toolbar:hover{color:var(--accent);background:var(--wash)}
+#app #dock-drafts{padding:4px 14px;min-height:37px}
+#app #dock-drafts[data-minimized],#app:not(:has(#dock-drafts[data-minimized])) .astra-reveal,
+#app[data-quiet] .astra-reveal,body[data-page=writing]:has(#app[data-quiet]) .astra-bar,
+#app[data-quiet] .astra-trail #toggle-writing-toolbar{display:none!important}
+body:has(#app:is([data-quiet],[data-writing-toolbar-collapsed])) #writing-toolbar{padding:0!important;min-height:0;border:0}
+/* Compact disclosure and Focus warnings are handled by the writing desk below. */
+#app .astra-trail .astra-focus,#app .astra-trail .astra-reveal{color:var(--accent);background:var(--wash);display:flex;gap:6px}
+#app[data-quiet] .astra-trail{padding:0 23px;height:42px}
+#app[data-quiet] .astra-path button:not(:last-child),#app[data-quiet] .astra-path button:before{display:none}
+#contents .astra-cover{min-height:119px;padding:18px}
+#contents .astra-story[data-small] .astra-cover{min-height:43px;padding:10px 17px}
+.astra-story[data-small] .astra-cover small{display:none}
+.astra-story[data-small] .astra-cover strong{font-size:18px}
+#contents .astra-cover-size{margin-left:auto}
+#contents .astra-cover-size+.astra-add{margin-left:0}
+.astra-loose{display:block;color:var(--muted);padding:13px 12px 4px}
+#pf-drive .pfd-project-tree{max-height:none;overflow:visible}
+#pf-drive .pfd-project{flex:none;overflow:visible}
+#pf-drive .pfd-sidebar{overflow:auto}
+#pf-drive .pfd-brand{display:flex;align-items:center;gap:10px}
+#pf-drive .pfd-barEnd #pfd-close span{max-width:none;display:inline}
+#pf-drive .pfd-barEnd #pfd-close svg{display:none}
+#versions-dialog #version-restore{float:right;margin-left:24px;background:var(--wash);color:var(--accent)}
+#history-view .history-header,#vision-view .vision-header{flex-wrap:wrap;gap:12px}
+#history-view #history-viewport{width:100%;margin:10px auto}
+#history-view .history-event .event-name{display:block;overflow:visible;-webkit-line-clamp:unset;white-space:normal;overflow-wrap:anywhere}
+#history-view .history-event{padding:12px 15px;gap:5px;justify-content:flex-start;white-space:normal}
+#history-view .event-year{font:600 12px/1.25 system-ui;letter-spacing:.03em}
+#history-view .history-controls{margin-left:auto;flex-wrap:wrap}
+#history-view .history-header,#vision-view .vision-header,.timeline-header{padding-bottom:14px;margin-bottom:15px}
+#vision-view #vision-focus .focus-stage{height:94px}
+#vision-view .vision-tile small{color:var(--accent);font:600 11px system-ui;text-transform:uppercase;letter-spacing:1.2px}
+#vision-view .vision-tile:not(:has(img)){min-height:125px}
+#vision-view .vision-grid{margin-bottom:22px}
+.astra-empty{background:var(--wash);color:var(--muted);border:1px dashed var(--line);text-align:center;padding:30px;border-radius:9px;font:17px/1.5 var(--folio);white-space:normal}
+@media(max-width:1050px){
+ .astra-bar nav button,.astra-bar .astra-actions button{font-size:13px;padding-inline:8px}
+ .astra-bar nav button:first-child{margin-right:7px}
+ #app .astra-trail{padding-inline:8px}
+ #app .astra-path button:nth-last-child(n+3){display:none}
+}
+#pf-drive .astra-jacket small{display:block;white-space:normal;line-height:1.6;text-wrap:balance}
+#pf-drive .astra-jacket h1:last-child{margin-bottom:0}
+#pf-drive .astra-jacket h1{white-space:normal;overflow-wrap:anywhere;text-wrap:balance}
+@media(max-width:1100px){#pf-drive .astra-jacket small{font-size:10px;letter-spacing:1px}}
+
+/* Astra III writing desk: two rails, contextual actions, a single canvas. */
+body .astra-bar{height:46px;gap:7px;padding:0 10px;overflow:visible;position:relative;z-index:2}
+body .astra-bar .astra-brand{display:flex;flex:none;margin:0 2px}
+.astra-doorway{width:27px;height:27px;border-radius:6px}
+body .astra-bar .astra-view-switch{min-width:0;flex:0 0 auto;color:var(--accent);font-weight:650}
+body .astra-bar .astra-draft-switch{flex:0 1 auto;min-width:0;max-width:min(48vw,580px);color:var(--ink);border-left:1px solid var(--rule);border-radius:0;font-weight:550}
+.astra-draft-switch>span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+body .astra-bar :is(.astra-binder,.astra-assist){display:flex;flex:none;gap:5px;border:1px solid transparent}
+.astra-bar :is(.astra-binder,.astra-assist)[aria-expanded=true]{background:var(--tone);border-color:var(--rule);color:var(--accent)}
+.astra-bar .astra-assist .mirror{transform:scaleX(-1)}
+.astra-bar .astra-actions{margin-left:auto;flex:none;gap:3px}
+.astra-bar .astra-quick{padding:7px}
+.astra-bar .astra-quick .astra-icon svg{width:18px;height:18px}
+.astra-bar[data-swapped] .astra-binder{order:9}
+.astra-bar[data-swapped] .astra-assist{order:-1}
+.astra-view-menu,.astra-draft-menu,#app #dock-format[popover]{
+  inset:auto;position:fixed;margin:0;max-height:min(70dvh,480px);overflow:auto;
+  padding:10px;box-sizing:border-box;background:var(--panel);color:var(--ink);
+  border:1px solid var(--line);border-radius:9px;box-shadow:0 10px 24px #0003;
+}
+.astra-view-menu{width:168px;max-width:calc(100vw - 16px)}
+.astra-view-menu:not(:popover-open),.astra-draft-menu:not(:popover-open),#app #dock-format:not(:popover-open)[popover]{display:none!important}
+#astra-view-menu button,#pf-drive #astra-view-menu button{display:block;width:100%;text-align:left;color:var(--muted);padding:9px 12px;background:none;border:0;border-radius:5px;font-size:13px}
+#pf-drive #astra-view-menu button:is(:hover,:focus-visible,[aria-current]),#astra-view-menu button:is(:hover,:focus-visible,[aria-current]){color:var(--accent);background:var(--wash)}
+.astra-draft-menu{width:min(560px,calc(100vw - 16px))}
+.astra-menu-label{display:block;padding:5px 8px;color:var(--muted);font:600 11px system-ui;letter-spacing:.08em;text-transform:uppercase}
+#app .astra-draft-menu .astra-path{display:flex;flex-flow:row wrap;gap:3px;padding:0 5px 10px;border-bottom:1px solid var(--rule);margin-bottom:9px}
+#app .astra-draft-menu .astra-path button{display:flex!important;max-width:100%;white-space:normal;overflow-wrap:anywhere;color:var(--muted);padding:5px;border:0;background:none;font-size:13px}
+#app .astra-draft-menu .astra-path button+button:before{display:inline;content:'›';padding-right:5px}
+#app .astra-draft-menu .astra-path button.astra-name{color:var(--ink)}
+#app .astra-draft-menu .astra-path button:hover{color:var(--accent);background:var(--wash)}
+#app .astra-draft-menu #dock-drafts{display:flex;flex-direction:column;align-items:stretch;gap:6px;margin:0;padding:2px 4px 5px;border:0;background:none;min-height:0;height:auto}
+#app .astra-draft-menu #dock-drafts>.tabs{display:flex;max-width:100%;overflow:auto;flex-wrap:nowrap;flex:none;min-height:36px;gap:5px}
+#app .astra-draft-menu #dock-drafts>.tabs .tab{flex:none;max-width:92%;height:32px}
+#app .astra-draft-menu #dock-drafts>#merge-docs{align-self:flex-end;border:1px solid var(--line);padding:4px 10px}
+#app .astra-draft-menu #dock-drafts>[hidden]{display:none!important}
+#app .astra-draft-menu #dock-drafts:not([hidden]) #new-tab{border:1px solid var(--line)}
+#app #dock-format[popover]{display:flex;flex-flow:row wrap;max-width:calc(100vw - 16px);width:min(620px,calc(100vw - 16px));gap:6px}
+#app #dock-format[popover] .format-tools{width:100%;flex-wrap:wrap;gap:8px}
+body #writing-toolbar:not([hidden]){display:flex;flex:none;align-items:center;gap:8px;height:42px;min-height:0;padding:0 12px!important;border-top:1px solid var(--rule);position:relative}
+body #writing-toolbar #writing-toolbar-controls{width:auto!important;min-width:0;flex:1;justify-content:flex-start;gap:3px;margin:0!important;overflow:visible;min-height:34px}
+#writing-toolbar-controls .tool-navigation{display:none!important}
+#writing-toolbar #writing-toolbar-controls .toolbar-middle{flex:0 1 auto;min-width:0;flex-wrap:nowrap;gap:4px}
+#writing-toolbar #writing-toolbar-controls .toolbar-history{padding:0 5px 0 0;gap:0}
+#writing-toolbar #writing-toolbar-controls .toolbar-history button{min-width:30px;width:30px}
+#writing-toolbar-controls .toolbar-middle>button{padding:4px 7px}
+.astra-bottom-meta{display:flex;align-items:center;flex:none;gap:5px;margin-left:auto;min-width:0}
+.astra-bottom-meta button,.astra-trail button{border:0;color:var(--muted);background:none;font-size:12px;white-space:nowrap;padding:5px 7px;border-radius:5px}
+.astra-bottom-meta button:hover,.astra-trail button:hover{color:var(--accent);background:var(--wash)}
+.astra-bottom-meta .astra-status.warning,.astra-trail .astra-status.warning{background:#842c2c;color:#fff}
+.astra-bottom-meta .astra-status.saved:before,.astra-trail .astra-status.saved:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#69b197;margin-right:6px}
+#writing-toolbar .astra-bottom-meta #toggle-writing-toolbar{position:static;display:grid;place-items:center;opacity:1;width:28px;min-width:28px;height:28px;min-height:28px;flex:none;border:0;background:none}
+#writing-toolbar .astra-bottom-meta #toggle-writing-toolbar:hover{background:var(--wash)}
+body:has(#app[data-writing-toolbar-collapsed]:not([data-quiet])) #writing-toolbar:not([hidden]){
+  display:flex!important;position:absolute;right:9px;bottom:7px;z-index:6;
+  border:1px solid var(--rule);border-radius:7px;height:30px;min-height:0;
+  padding:0 4px!important;background:var(--surface);
+}
+body:not([data-astra-unsaved]):has(#app[data-writing-toolbar-collapsed]) .astra-bottom-meta :is(.astra-count,.astra-status){display:none}
+body[data-astra-unsaved]:has(#app[data-writing-toolbar-collapsed]) .astra-bottom-meta .astra-count{display:none}
+#writing-toolbar :is(#strip-status,#tab-order-status):not(:empty){position:fixed;bottom:52px;left:50%;transform:translateX(-50%);margin:0;padding:6px 11px;max-width:calc(100vw - 18px);z-index:20;color:var(--accent);background:var(--panel);border:1px solid var(--line);border-radius:7px;white-space:normal;font-size:12px}
+body:has(#app[data-quiet]) #writing-toolbar:not([hidden]){display:block!important;position:absolute;height:0;min-height:0;width:0;bottom:0;padding:0!important;border:0;overflow:visible}
+body:has(#app[data-quiet]) #writing-toolbar :is(#strip-status,#tab-order-status):not(:empty){bottom:14px}
+body:has(#app[data-quiet]) #writing-toolbar .astra-bottom-meta{display:none}
+#astra-focus-controls:not([hidden]){
+  position:fixed;top:24px;right:12px;z-index:15;height:auto;gap:5px;padding:3px 7px!important;
+  background:var(--panel);border:1px solid var(--line);border-radius:7px;
+  opacity:0;pointer-events:none;transition:opacity .13s ease;justify-content:flex-end;
+}
+#astra-focus-controls:is([data-revealed],:focus-within,:hover),
+body[data-astra-unsaved] #astra-focus-controls:not([hidden]){opacity:1;pointer-events:auto}
+body[data-astra-unsaved] #astra-focus-controls:not([data-revealed]):not(:focus-within):not(:hover) .astra-count{display:none}
+#astra-focus-controls .astra-focus{color:var(--accent)}
+#astra-focus-controls .astra-status{font-weight:550}
+#app[data-quiet] #editor-sheet{padding-top:clamp(30px,6dvh,64px)}
+#app .side #panel>.pane-head{display:none}
+.astra-inspector{margin:12px 14px 8px;padding-bottom:9px;max-height:34%}
+.astra-inspector blockquote{margin:7px 0;font:15px/1.4 var(--folio)}
+.astra-inspector p:empty{display:none}
+#panel #mode-title{display:none}
+#panel #output{padding:0 14px;font-size:12px;min-height:0}
+#app:not(.hide-left) #contents,#app:not(.hide-right) .side{position:static!important;inset:auto!important;box-shadow:none!important}
+#app:not(.hide-left) #contents{display:flex!important;flex:0 0 clamp(210px,23vw,278px);width:auto}
+#app:not(.hide-right) .side{display:flex!important;flex:0 0 clamp(210px,27vw,302px);width:auto}
+#app:not(.hide-right) .side:has(.astra-reader:not([hidden])){flex-basis:clamp(210px,28vw,350px)}
+#app[data-quiet] :is(#contents,.side){display:none!important}
+#app .left,#app .writer,#app .editor-pane{min-width:0}
+@media(max-width:900px){
+  body .astra-bar{gap:3px;padding-inline:7px}
+  body .astra-bar button{font-size:12px;padding-inline:6px}
+  body .astra-bar .astra-brand{margin:0}
+  #app:not(.hide-left) #contents{flex-basis:clamp(185px,30vw,255px)}
+  #app:not(.hide-right) .side,#app:not(.hide-right) .side:has(.astra-reader:not([hidden])){flex-basis:clamp(185px,33vw,278px)}
+  #app #editor-sheet{padding-left:clamp(14px,3vw,32px);padding-right:clamp(14px,3vw,32px)}
+}
+@media(max-width:720px){
+  body .astra-bar .astra-brand{display:none}
+  body .astra-bar :is(.astra-binder,.astra-assist,.astra-focus){font-size:0;gap:0;padding-inline:7px}
+  body .astra-bar .astra-draft-switch{max-width:100%}
+  #writing-toolbar-controls .toolbar-middle>button{padding-inline:4px;font-size:12px}
+  .astra-bottom-meta button{padding-inline:4px;font-size:11px}
+  #writing-toolbar #writing-toolbar-controls .toolbar-history button{min-width:24px;width:24px;font-size:18px}
+  #writing-toolbar{gap:2px!important;padding-inline:7px!important}
+  #pf-drive[open]{grid-template-columns:160px minmax(0,1fr)}
+  #pf-drive .pfd-bar{grid-template-columns:30px minmax(0,1fr) auto;gap:4px}
+  #pf-drive .pfd-brand{font-size:0;padding:0}
+  #pf-drive .pfd-barEnd{gap:2px;padding:0 4px}
+  #pf-drive .pfd-barEnd #pfd-close{font-size:11px;padding-inline:6px;margin-left:0}
+  #pf-drive .pfd-barEnd #pfd-close span{max-width:none;overflow:visible}
+  #pf-drive .pfd-filterline{flex-wrap:wrap}
+  #pf-drive .pfd-filterline #pfd-storage{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+}
+@media(max-width:510px){
+  #pf-drive[open]{grid-template:55px 44px minmax(0,1fr)/minmax(0,1fr)}
+}
+@media(max-width:1000px){#astra-focus-controls:not([hidden]){top:20px}}
+@media(prefers-reduced-motion:reduce){#astra-focus-controls{transition:none}}
+
+body:not([data-page=writing]) .astra-bar :is(.astra-binder,.astra-assist){display:none!important}
+#app .astra-draft-menu #dock-drafts>#merge-docs:disabled{opacity:.4}
+#astra-view-menu button[aria-current=page]{font-weight:650}
+#pf-drive .pfd-brand .astra-doorway{flex:none}
+#app .side .modes button{overflow-wrap:anywhere;hyphens:auto}
+#app #panel #output:empty{padding:0;min-height:0;flex:1}
+
+/* Compact side panel preserves every pinned label at readable width. */
+@container(max-width:220px){
+  #suggestion-controls .modes{grid-template-columns:repeat(2,minmax(0,1fr));max-height:42dvh;overflow-y:auto}
+  #suggestion-controls .modes button{font-size:.73rem}
+  #suggestion-controls .suggestion-tool-label{hyphens:none}
+}
+
+#app .astra-draft-menu #dock-drafts .astra-draft-actions{display:flex;justify-content:space-between;align-items:center;gap:8px}
+#app .astra-draft-menu #dock-drafts .astra-draft-actions button{border:1px solid var(--line);padding:4px 10px;height:30px;color:var(--accent)}
+#app .astra-draft-menu #dock-drafts #merge-hint{position:static!important;inset:auto!important;max-width:none!important;width:auto;border:0;background:none;padding:3px;color:var(--accent);pointer-events:none}
+#app .astra-draft-menu #dock-drafts>.tabs{flex-direction:column;align-items:stretch;max-height:min(48dvh,320px);min-height:0;width:100%;overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;mask-image:none;overscroll-behavior:contain;padding:1px 4px}
+#app .astra-draft-menu #dock-drafts>.tabs::-webkit-scrollbar{display:block;width:7px}
+#app .astra-draft-menu #dock-drafts>.tabs::-webkit-scrollbar-thumb{background:var(--line);border-radius:5px}
+#app .astra-draft-menu #dock-drafts>.tabs .tab{max-width:none;width:100%;height:34px;min-height:34px;box-sizing:border-box;justify-content:flex-start;padding-inline:10px}
+#app .astra-draft-menu #tabs>.tab>span:not(.draft-tab-grip){flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
+#app .astra-draft-menu #tabs>.tab>.x{margin-left:auto;flex:none}
+#app .astra-draft-menu #tabs>.tab[data-tab-drop=before]{box-shadow:inset 0 3px var(--accent)}
+#app .astra-draft-menu #tabs>.tab[data-tab-drop=after]{box-shadow:inset 0 -3px var(--accent)}
+
+#app .astra-draft-menu .astra-draft-actions button:disabled{opacity:.4;cursor:default}
+
+#astra-view-menu[data-pointer-opened] button[aria-current=page]:focus-visible{outline:none}
+#history-view .history-header .history-range{flex-wrap:wrap;justify-content:flex-end}
+
+/* Vision collection: one atmosphere panel, then a compact image/award switch. */
+body main:is(#timeline-view,#history-view,#vision-view){padding-top:clamp(12px,1.8vw,24px)}
+body main:is(#timeline-view,#history-view,#vision-view)>.astra-scope{margin-top:5px;margin-bottom:7px}
+#vision-view .vision-header{margin-bottom:12px;padding-bottom:9px}
+#vision-view #vision-focus{display:block;padding:13px 15px;margin:0 auto 16px;border:1px solid var(--rule);border-radius:10px}
+#vision-focus>summary[hidden]{display:none!important}
+#vision-view .vision-section-heading{font:normal 20px/1.25 var(--folio);color:var(--ink);margin:0}
+#vision-view #vision-focus .focus-stage{margin-top:10px;height:clamp(94px,18vh,140px);border-radius:6px}
+#vision-view #vision-focus .focus-caption{gap:8px;margin-top:10px}
+#vision-view #vision-focus .focus-caption{justify-content:flex-start}
+#vision-view #vision-focus .focus-caption label{font:inherit;min-width:0}
+#vision-view #vision-focus .focus-caption select{max-width:100%}
+#vision-view #vision-focus .focus-caption button,#vision-view #vision-focus .focus-caption select{padding:7px 9px;min-height:31px;font:inherit}
+#vision-view #vision-focus .focus-caption label select{max-width:min(100%,270px)}
+#vision-view .vision-tabs,#vision-view #vision-images-panel,#vision-view #vision-awards{max-width:1240px;margin-inline:auto}
+#vision-view .vision-tabs{display:flex;gap:3px;border:1px solid var(--line);border-radius:8px;padding:3px;width:max-content;max-width:100%;margin-inline:auto;margin-bottom:14px;background:var(--panel)}
+#vision-view .vision-tabs button{border:0;border-radius:5px;background:transparent;padding:8px 24px;color:var(--muted);font:600 13px system-ui}
+#vision-view .vision-tabs button[aria-selected=true]{background:var(--wash);color:var(--accent)}
+#vision-view .vision-tabs button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+#vision-view .vision-collection-header{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:13px}
+#vision-view .vision-grid{margin:0 0 14px;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr))}
+#vision-view .vision-tile{border:1px solid var(--rule);padding:8px;box-shadow:none;display:block}
+#vision-view .vision-tile img{border-radius:4px;max-height:290px}
+#vision-view .vision-tile .vision-note-title{font:normal 17px/1.25 var(--folio)}
+#vision-view .vision-tile .vision-caption{font:13px/1.4 system-ui}
+#vision-view .vision-tile small.vision-linked{display:block;font-size:10px;letter-spacing:.8px;padding:4px 3px;color:var(--muted)}
+#vision-view .vision-empty{grid-column:1/-1;min-height:92px;border:1px dashed var(--rule);border-radius:7px;background:transparent;color:var(--muted);text-align:center}
+#vision-view .vision-empty:hover{color:var(--accent);border-color:var(--accent)}
+#vision-legacy-references{margin:12px 0;color:var(--muted);font:13px system-ui}
+#vision-legacy-references>summary{cursor:pointer;width:fit-content;padding:8px 0}
+#vision-legacy-references>summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#vision-legacy-references #vision-legacy-list{margin-top:8px}
+#vision-view #vision-awards{margin-block:0 18px;padding:12px 14px;border-radius:8px}
+#vision-awards>summary{list-style:none;padding:0 0 9px;font:normal 20px var(--folio);color:var(--ink);pointer-events:none}
+#vision-awards>summary::-webkit-details-marker{display:none}
+#vision-awards .awards-body{padding:0;gap:9px}
+#vision-awards .awards-chapters h3{font:600 13px system-ui;margin:0 0 8px}
+#vision-awards .awards-body p.status{margin:0}
+#vision-legacy-fields{padding:8px 0;border-top:1px solid var(--line);margin-top:10px;color:var(--muted)}
+#vision-legacy-fields>summary{cursor:pointer}
+#vision-reference .vision-link-row button{font-size:.78rem;white-space:nowrap}
+#vision-reference .vision-link-row{gap:6px}
+#vision-reference .vision-link-row label{flex:1 1 125px}
+#vision-reference .vision-link-row select{max-width:100%}
+@media(max-width:720px){
+  #vision-view #vision-focus{padding:10px}
+  #vision-view #vision-focus .focus-caption{gap:6px}
+  #vision-view .vision-tabs button{padding:7px 20px}
+  #vision-reference .vision-link-row{flex-wrap:wrap}
+}
+#vision-view .vision-header h1{flex:0 1 auto;order:0;margin-right:auto}
+#vision-view .vision-theme{margin:0;min-width:0;flex-wrap:wrap}
+#vision-view .vision-theme select{font:13px system-ui;min-height:30px;max-width:min(100%,155px);padding:5px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:5px}
+#vision-view .vision-theme button{min-height:30px;padding:4px 9px}
+#vision-view .vision-control-row{display:flex;flex-wrap:wrap;column-gap:20px;align-items:flex-start}
+#vision-view .vision-control-row>.focus-caption{min-width:0}
+#vision-reference #vision-caption{min-height:52px;height:54px;max-height:150px;resize:vertical}
+#vision-reference #vision-title{min-height:32px}
+#vision-view .vision-tabs{margin-bottom:10px}
+#vision-view #vision-focus{margin-bottom:12px}
+
+/* Optional open-draft strip: a single row, hidden until deliberately requested. */
+body .astra-bar .astra-brand{display:flex}
+#astra-draft-strip{flex:none;min-width:0;min-height:0;background:var(--panel);border-bottom:1px solid var(--line)}
+#astra-draft-strip #dock-drafts{display:flex;align-items:center;gap:5px;padding:3px 9px;margin:0;height:37px;max-height:none;min-height:37px;border:0;box-sizing:border-box;background:transparent}
+#astra-draft-strip #dock-drafts .tabs{display:flex;align-items:center;gap:4px;min-width:0;flex:1;flex-wrap:nowrap;margin:0;padding:1px 0;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;mask-image:none!important;overscroll-behavior-inline:contain}
+#astra-draft-strip #dock-drafts .tabs::-webkit-scrollbar{display:block;height:3px}
+#astra-draft-strip #dock-drafts .tabs::-webkit-scrollbar-thumb{background:var(--line);border-radius:3px}
+#astra-draft-strip #dock-drafts .tab{display:flex;align-items:center;gap:5px;flex:0 0 auto;min-width:70px;max-width:min(230px,55vw);width:auto;height:27px;min-height:27px;padding:2px 5px 2px 8px;border:1px solid transparent;border-radius:5px;background:transparent;color:var(--muted);font:12px system-ui;box-sizing:border-box}
+#astra-draft-strip #dock-drafts .tab.active{background:var(--wash);border-color:var(--rule);color:var(--ink)}
+#astra-draft-strip #dock-drafts .tab:hover{background:var(--wash)}
+#astra-draft-strip #tabs>.tab>span:not(.draft-tab-grip){flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#astra-draft-strip #tabs>.tab>.x{margin-left:0;flex:none;border:0;color:var(--muted);padding:0;width:20px;min-width:20px;height:23px;line-height:1;background:none;font-size:16px}
+#astra-draft-strip #tabs>.tab>.x:hover{color:var(--accent);background:var(--panel)}
+#astra-draft-strip .astra-draft-actions{display:flex;align-items:center;gap:4px;flex:none}
+#astra-draft-strip .astra-draft-actions button,#astra-draft-strip .astra-tab-scroll{display:grid;place-items:center;flex:none;min-height:27px;height:27px;padding:3px 8px;border:1px solid var(--rule);border-radius:5px;background:transparent;color:var(--muted);font:12px system-ui;white-space:nowrap}
+#astra-draft-strip .astra-tab-scroll{width:25px;padding:0;font-size:18px}
+#astra-draft-strip .astra-draft-actions #new-tab{width:28px;font:18px system-ui;color:var(--accent);padding:0}
+#astra-draft-strip .astra-draft-actions #merge-docs[aria-pressed=true]{background:var(--wash);color:var(--accent)}
+#astra-draft-strip .astra-tab-scroll:disabled{opacity:.3}
+#astra-draft-strip button:not(:disabled):hover{color:var(--accent);background:var(--wash)}
+#astra-draft-strip .tab:focus-visible,#astra-draft-strip button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+#astra-draft-strip #tabs>.tab[data-tab-drop=before]{box-shadow:inset 3px 0 var(--accent)}
+#astra-draft-strip #tabs>.tab[data-tab-drop=after]{box-shadow:inset -3px 0 var(--accent)}
+body:has(#app[data-quiet]) #astra-draft-strip{display:none!important}
+#contents #astra-story-selector{display:flex;align-items:center;justify-content:space-between;gap:6px;flex:none;min-width:0;width:100%;height:40px;border:0;border-bottom:1px solid var(--rule);border-radius:0;padding:9px 14px;background:var(--panel);color:var(--ink);text-align:left;font:600 14px system-ui}
+#contents #astra-story-selector>span:first-child{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;min-width:0}
+#contents #astra-story-selector:hover{background:var(--wash);color:var(--accent)}
+#contents #astra-story-selector:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
+
+/* Collector art is a read-only presentation, explicitly not earned progress. */
+#vision-view .astra-collection-preview{margin:0}
+.astra-collection-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;min-width:0;flex-wrap:wrap;margin-bottom:12px}
+.astra-collection-heading small{display:block;color:var(--muted);font:12px/1.4 system-ui;margin-top:4px}
+.astra-collection-design-count{font:600 12px system-ui;color:var(--muted);border:1px solid var(--line);border-radius:5px;padding:5px 8px;white-space:nowrap}
+.astra-collection-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,168px),1fr));gap:12px}
+.astra-collection-card{display:flex;flex-direction:column;text-align:left;min-width:0;overflow:hidden;padding:0;border:1px solid var(--rule);border-radius:7px;background:var(--surface);color:var(--ink)}
+.astra-collection-card:hover{border-color:var(--accent)}
+.astra-collection-card:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.astra-collection-card img{display:block;width:100%;aspect-ratio:480/368;object-fit:contain;background:#111820}
+.astra-collection-card-info{display:grid;gap:5px;padding:9px 10px 11px}
+.astra-collection-card-info strong{font:600 14px/1.25 system-ui;overflow-wrap:anywhere}
+.astra-collection-card-info small{font:12px/1.35 system-ui;color:var(--muted);overflow-wrap:anywhere}
+.astra-earned-awards{border-top:1px solid var(--line);margin-top:18px;padding-top:11px}
+.astra-earned-awards>summary{cursor:pointer;color:var(--muted);font:600 13px system-ui;padding:7px 0;margin-bottom:10px}
+.astra-earned-awards>summary:focus-visible{outline:2px solid var(--accent)}
+.astra-collection-detail{width:min(570px,calc(100vw - 30px));max-height:90dvh;overflow:auto}
+.astra-collection-detail img{display:block;width:100%;max-height:54dvh;object-fit:contain;background:#111820;border-radius:6px}
+.astra-collection-detail .astra-collection-heading{margin:0 0 10px}
+.astra-collection-detail .astra-collection-heading h2{margin:0}
+
+/* In Focus, Assist borrows existing blank gutters without changing the text's width. */
+#app[data-quiet][data-focus-assist] #editor{transform:translateX(var(--focus-assist-shift,0px))}
+#astra-focus-controls .astra-focus-panel-toggle{display:flex;align-items:center;gap:4px;min-height:27px;padding:4px 7px;white-space:nowrap;border:1px solid transparent;border-radius:5px;color:var(--muted);background:none;font:12px system-ui}
+#astra-focus-controls .astra-focus-panel-toggle[aria-expanded=true]{background:var(--wash);border-color:var(--rule);color:var(--accent)}
+#astra-focus-controls .astra-focus-panel-toggle[aria-disabled=true]{opacity:.5;cursor:not-allowed}
+#astra-focus-controls:not([data-revealed]):not(:focus-within):not(:hover) .astra-focus-panel-toggle{display:none}
+#astra-focus-controls .astra-focus-panel-toggle .mirror{transform:scaleX(-1)}
+body #app[data-quiet][data-focus-contents] #contents,
+body #app[data-quiet][data-focus-assist] .side:has(#panel){
+  display:flex!important;position:fixed!important;top:68px!important;bottom:9px!important;left:8px!important;right:auto!important;
+  min-width:0!important;min-height:0!important;height:auto!important;max-height:none!important;flex:none!important;
+  padding:0!important;margin:0!important;border:1px solid var(--rule);border-radius:8px;box-shadow:none!important;overflow:hidden;z-index:8;
+}
+body #app[data-quiet][data-focus-contents] #contents{width:var(--focus-contents-width)!important;flex-direction:column}
+body #app[data-quiet][data-focus-assist] .side:has(#panel){width:var(--focus-assist-width)!important;box-sizing:border-box!important;right:8px!important;left:auto!important}
+body #app[data-quiet].swapped[data-focus-contents] #contents{right:8px!important;left:auto!important}
+body #app[data-quiet].swapped[data-focus-assist] .side:has(#panel){left:8px!important;right:auto!important}
+@media(max-width:540px){#astra-focus-controls .astra-focus-panel-toggle{font-size:0;padding-inline:5px;gap:0}}
+#file-menu{width:min(242px,calc(100vw - 24px));padding:11px}
+#file-menu>label[for=title]{font:600 12px system-ui;color:var(--muted)}
+#file-menu>#title{margin-bottom:8px}
+#file-menu>button:not([hidden]){display:block;width:100%;text-align:left;padding:8px 9px;font:13px system-ui}
+#file-menu>#open-versions{margin-top:6px;border-top:1px solid var(--line);border-radius:0}
+#voice-tools{position:fixed;inset:auto;margin:0;width:max-content;min-width:140px;max-width:calc(100vw - 16px);padding:6px}
+#voice-tools:popover-open{display:flex;flex-direction:column;align-items:stretch;gap:3px}
+#voice-tools:not(:popover-open){display:none!important}
+#voice-tools button:not([hidden]){display:flex;align-items:center;justify-content:flex-start;gap:7px;width:100%;padding:8px 10px;font:13px system-ui;white-space:nowrap}
+/* Expanded formatting uses the existing bottom rail, not a second toolbar. */
+#writing-toolbar[data-format-expanded=inline] #dock-format{display:flex;flex:none;width:max-content;min-width:0;max-width:none;margin:0;padding:0 2px 0 6px;border:0;border-left:1px solid var(--rule);background:transparent}
+#writing-toolbar[data-format-expanded=inline] #dock-format .format-tools{width:max-content;display:flex;align-items:center;flex-wrap:nowrap;gap:4px}
+#writing-toolbar[data-format-expanded=inline] #dock-format .format-tools button{min-width:25px;min-height:27px;padding:3px 5px;font:12px system-ui;white-space:nowrap}
+#writing-toolbar[data-format-expanded=inline] #dock-format .format-tools .history,#writing-toolbar[data-format-expanded=inline] #dock-format .format-tools .alignment-tools{gap:3px;flex:none;width:auto;flex-wrap:nowrap}
+#writing-toolbar[data-format-expanded=inline] #dock-format .paragraph-style{font:12px system-ui;white-space:nowrap;gap:3px}
+#writing-toolbar[data-format-expanded=inline] #dock-format .paragraph-style select{max-width:97px;font:12px system-ui}
+#writing-toolbar[data-format-expanded=inline] [data-dock=dock-format]{background:var(--wash);color:var(--accent)}
+#app #dock-format[popover]{width:max-content;max-width:min(620px,calc(100vw - 16px))}
+#app #dock-format[popover] .format-tools{width:auto}
+#astra-export-dialog .astra-plain-word{padding:20px;min-width:0}
+#astra-export-dialog .astra-plain-word h2{font:normal 23px/1.2 var(--folio);margin:0 0 10px;color:var(--ink)}
+#astra-export-dialog .astra-plain-word .status{font:13px/1.4 system-ui;overflow-wrap:anywhere;margin:0 0 18px}
+#astra-export-dialog .astra-plain-word .dialog-actions{display:flex;justify-content:flex-end;gap:8px;margin:0}
+
+/* Preview detail pass: preserve rail position and current navigation. */
+body[data-page=writing] .astra-bar .astra-binder{order:-1}
+#writing-toolbar #writing-toolbar-controls .toolbar-history button{display:grid;place-items:center;flex:0 0 clamp(30px,4.8vw,58px);width:clamp(30px,4.8vw,58px);min-width:clamp(30px,4.8vw,58px);height:36px;min-height:36px;padding:0}
+#writing-toolbar #writing-toolbar-controls .toolbar-history button .astra-icon svg{width:clamp(21px,2.4vw,29px);height:clamp(21px,2.4vw,29px)}
+@media(max-width:510px){
+  #writing-toolbar #writing-toolbar-controls .toolbar-history button{flex:0 0 28px;width:28px;min-width:28px}
+  body #writing-toolbar:not([hidden]){padding-inline:7px!important;gap:3px}
+  #writing-toolbar #writing-toolbar-controls .toolbar-middle{gap:2px;justify-content:flex-start}
+  #writing-toolbar-controls .toolbar-middle>button{padding-inline:3px;font-size:11px}
+  #writing-toolbar .astra-bottom-meta{gap:2px}
+  #writing-toolbar .astra-bottom-meta button{padding-inline:3px}
+}
+@media(max-width:420px){
+  #writing-toolbar #writing-toolbar-controls .toolbar-history button{flex:0 0 24px;width:24px;min-width:24px}
+  body #writing-toolbar:not([hidden]){padding-inline:6px!important;gap:2px}
+  body #writing-toolbar #writing-toolbar-controls{overflow-x:auto;scrollbar-width:none;justify-content:flex-start}
+  #writing-toolbar #writing-toolbar-controls .toolbar-history{padding-right:2px}
+  #writing-toolbar-controls .toolbar-middle>button{padding-inline:2px;font-size:10px}
+  #writing-toolbar #writing-toolbar-controls .toolbar-middle>:is([popovertarget=file-menu],[popovertarget=voice-tools]){min-width:30px}
+  #writing-toolbar .astra-bottom-meta button{padding-inline:2px;font-size:10px}
+  #writing-toolbar .astra-bottom-meta #toggle-writing-toolbar{width:24px;min-width:24px}
+}
+/* Empty status rows need no height, but warnings are never hidden. */
+#timeline-view .timeline-status:has(#timeline-status:empty){display:none}
+#vision-view .vision-collection-header{justify-content:flex-end}
+#pf-drive .pfd-panel{padding-top:clamp(12px,2vw,20px)}
+#pf-drive .astra-library-nav{display:flex;align-items:center;gap:15px;flex:none;padding:0 0 12px;margin:0 0 12px;border-bottom:1px solid var(--rule);min-width:0}
+#pf-drive .astra-library-identity{flex:1;min-width:0}
+#pf-drive .astra-library-identity h1{font:normal 24px/1.2 var(--folio);margin:0;color:var(--ink);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#pf-drive .astra-library-counts{font:12px/1.4 system-ui;margin:4px 0 0;color:var(--muted);overflow-wrap:anywhere}
+#pf-drive .astra-library-nav #pfd-close{display:flex;align-items:center;justify-content:center;flex:none;min-height:32px;gap:5px;width:auto;padding:6px 10px;border:1px solid var(--rule);border-radius:6px;background:var(--tone);color:var(--accent);font:600 12px system-ui;white-space:nowrap}
+#pf-drive .astra-library-nav #pfd-close span{display:inline;max-width:none;overflow:visible}
+#pf-drive .astra-library-nav #pfd-close svg{display:none}
+#pf-drive .astra-library-nav #pfd-close:hover{background:var(--wash)}
+#pf-drive .astra-library-nav #pfd-close:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#pf-drive[data-front] .astra-create,#pf-drive .astra-create{margin:0 0 10px;justify-content:flex-start;flex-wrap:wrap}
+#pf-drive .astra-create .pfd-view{margin-left:auto}
+#pf-drive:not([data-front]) .astra-create button:first-child{margin-right:0;border:1px solid var(--line);padding:7px 15px;max-width:none}
+#pf-drive[data-opening] .astra-library-nav{visibility:hidden}
+@media(max-width:720px){
+  #pf-drive .astra-library-nav{gap:9px;padding-bottom:9px;margin-bottom:9px}
+  #pf-drive .astra-library-identity h1{font-size:19px}
+  #pf-drive .astra-library-counts{font-size:10px}
+  #pf-drive .astra-library-nav #pfd-close{font-size:11px;padding:6px 8px}
+  #pf-drive .astra-create button,#pf-drive:not([data-front]) .astra-create button:first-child{padding:5px 9px;font-size:12px}
+}
+@media(max-width:410px){#pf-drive .astra-library-nav{flex-wrap:wrap}#pf-drive .astra-library-identity{flex-basis:100%}}
+
+/* Reversible single-panel Preview trial. No stored Contents preference is changed. */
+body #app[data-single-panel] #contents,
+body #app[data-single-panel][data-focus-contents] #contents,
+body:has(#app[data-single-panel]) .astra-bar .astra-binder,
+body:has(#app[data-single-panel]) #astra-focus-contents{display:none!important}
+body:has(#app[data-single-panel]) .astra-bar[data-swapped] .astra-assist{order:0}
+
+/* The same doorway and switch travel with the active workspace. */
+#pf-drive[open]{grid-template-rows:46px minmax(0,1fr)}
+#pf-drive .pfd-bar{grid-template-columns:max-content minmax(0,1fr) auto;gap:12px;padding:0 0 0 10px}
+#pf-drive .pfd-brand{padding:0;gap:7px;letter-spacing:normal}
+#pf-drive .astra-brand{display:flex;margin:0 2px}
+#pf-drive .pfd-brand .astra-icon svg{width:17px;height:17px}
+body .astra-bar .astra-view-switch,#pf-drive .astra-view-switch{
+  display:flex;align-items:center;gap:7px;padding:7px 10px;border-radius:6px;
+  color:var(--accent);font:650 14px/1.35 system-ui;white-space:nowrap}
+#pf-drive form.pfd-search{height:33px;justify-self:center;min-width:0}
+#pf-drive #astra-view-menu button{font:400 13px/1.35 system-ui}
+#astra-view-menu button,#pf-drive #astra-view-menu button[aria-current]{line-height:1.35}
+#pf-drive #astra-view-menu button[aria-current]{font-weight:650}
+.astra-story-label{min-width:0;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;
+  padding-left:16px;border-left:1px solid var(--rule);font:500 13px/1.6 system-ui;color:var(--muted)}
+.astra-bar .astra-back,#pf-drive .pfd-barEnd #pfd-close{
+  display:flex;align-items:center;flex:none;margin:0;width:auto;height:33px;padding:5px 8px;
+  border-radius:6px;background:transparent;color:var(--accent);font:600 13px system-ui;white-space:nowrap}
+.astra-bar .astra-back[hidden]{display:none}
+.astra-bar .astra-back:hover,#pf-drive .pfd-barEnd #pfd-close:hover,
+#pf-drive .astra-view-switch:hover,.astra-view-switch[aria-expanded=true]{background:var(--wash)}
+@media(max-width:900px){
+  #pf-drive .pfd-bar{padding-left:7px;gap:4px}
+  #pf-drive .pfd-brand{gap:3px}
+  #pf-drive .astra-brand{margin:0}
+  body .astra-bar .astra-view-switch,#pf-drive .astra-view-switch{font-size:12px;padding-inline:6px}
+}
+@media(max-width:510px){
+  #pf-drive[data-project][open]{grid-template-rows:46px auto minmax(0,1fr)}
+  #pf-drive .pfd-barEnd #pfd-close{padding-inline:4px;font-size:12px}
+}
+#pf-drive .pfd-filterline .pfd-status-indicator{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;padding:5px 0;order:0;color:var(--muted);background:transparent;font:12px system-ui;flex:none;margin-right:0}
+#pf-drive .pfd-filterline .pfd-status-indicator svg{width:14px;height:14px;color:#86b7a4}
+#pf-drive .astra-library-nav{margin-bottom:10px}
+#pf-drive .pfd-filterline #pfd-storage.pfd-status-indicator[data-storage-warning]{color:var(--accent);font-weight:650}
+
+/* Highlight only eligible same-story filing targets; invalid targets never look accepted. */
+#pf-drive button:is(.pfd-project-node,.pfd-project-title)[data-pfd-drop=valid]{background:var(--tone);color:var(--accent);box-shadow:inset 0 0 0 2px var(--accent);border-radius:6px}
+#pf-drive button:is(.pfd-project-node,.pfd-project-title)[data-pfd-drop=invalid]{cursor:not-allowed}
+
+/* Storyboard: compact cards and a true, non-layout-changing insertion marker. */
+body main#timeline-view .timeline-header{margin-bottom:10px;padding-bottom:9px}
+#timeline-grid{--storyboard-gap:12px;gap:var(--storyboard-gap)}
+#timeline-grid .timeline-slot{position:relative;min-height:0}
+#timeline-grid .timeline-slot[data-storyboard-insert]::after{
+  content:"";position:absolute;z-index:4;pointer-events:none;background:var(--accent);border-radius:3px;
+}
+#timeline-grid .timeline-slot[data-storyboard-insert=before]::after,
+#timeline-grid .timeline-slot[data-storyboard-insert=after]::after{
+  width:3px;top:5px;bottom:5px;
+}
+#timeline-grid .timeline-slot[data-storyboard-insert=before]::after{left:calc(var(--storyboard-gap) / -2 - 1.5px)}
+#timeline-grid .timeline-slot[data-storyboard-insert=after]::after{right:calc(var(--storyboard-gap) / -2 - 1.5px)}
+#timeline-grid .timeline-slot:is([data-storyboard-insert=row-before],[data-storyboard-insert=row-after],[data-storyboard-insert=empty])::after{
+  height:3px;left:5px;right:5px;
+}
+#timeline-grid .timeline-slot[data-storyboard-insert=row-before]::after{top:calc(var(--storyboard-gap) / -2 - 1.5px)}
+#timeline-grid .timeline-slot[data-storyboard-insert=row-after]::after{bottom:calc(var(--storyboard-gap) / -2 - 1.5px)}
+/* Empty placement has a distinct marker inside the genuinely vacant slot. */
+#timeline-grid .timeline-slot[data-storyboard-insert=empty]::after{top:calc(50% - 1.5px)}
+#timeline-grid .timeline-slot[data-storyboard-insert=empty]{background:var(--tone)}
+@media(min-width:960px){
+  #timeline-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--storyboard-gap)}
+  #timeline-grid .timeline-slot:not(.empty-slot){min-height:0}
+  #timeline-grid .timeline-card{min-height:0;height:clamp(210px,33vh,220px);padding:10px 12px;gap:5px;overflow:hidden}
+  #timeline-grid .timeline-card:before{font:italic 16px/1.1 var(--folio)}
+  #timeline-grid .card-open{min-height:0;padding:0;justify-content:flex-start;overflow:hidden}
+  #timeline-grid .card-reference-image{height:clamp(49px,9vh,60px);object-fit:cover}
+  #timeline-grid .card-name{font:normal 18px/1.19 var(--folio);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;flex:none}
+  #timeline-grid .card-description{font:13px/1.35 system-ui;margin-top:4px;-webkit-line-clamp:2;flex:none}
+  #timeline-grid .card-footer{padding:0;font-size:11px;line-height:1.25;flex:none}
+  #timeline-grid .empty-slot{min-height:68px}
+}
+
+/* Storyboard image cards begin with the same text as plain cards. Keep the
+   reference at the bottom of the preview, leaving full content in the editor. */
+#timeline-grid .card-open .card-reference-image{margin: auto 0 0;flex:none}
+#timeline-grid .card-open:has(.card-reference-image) .card-description{margin-bottom:6px;min-height:0;flex:0 1 auto;overflow:hidden}
+
+/* Timeline: one continuous expanded chip, direct chronological rows, and a tidy range extension strip. */
+#history-cluster-dialog{border:1px solid color-mix(in srgb,var(--line),var(--ink) 8%);border-radius:9px;background:var(--panel);box-shadow:0 6px 20px #0003;max-height:min(430px,calc(100dvh - 16px));width:288px}
+#history-cluster-dialog:popover-open[data-anchor-side=above]{flex-direction:column-reverse}
+#history-cluster-dialog .history-cluster-head{flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;box-sizing:border-box;min-height:0;height:calc(var(--history-chip-height,36px) - 2px);width:100%;padding:4px 12px 4px 14px;border:0;border-radius:0;background:color-mix(in srgb,var(--surface),var(--wash) 50%);color:var(--ink);border-bottom:1px solid var(--rule);text-align:left}
+#history-cluster-dialog[data-anchor-side=above] .history-cluster-head{border-bottom:0;border-top:1px solid var(--rule)}
+#history-cluster-dialog .history-cluster-head:hover{background:var(--wash)}
+#history-cluster-dialog .history-cluster-head:focus-visible,#history-cluster-dialog .history-cluster-event:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+#history-cluster-dialog[data-anchor-side=below] .history-cluster-chevron{transform:rotate(225deg);margin-top:3px}
+#history-cluster-dialog #history-cluster-list{padding:5px 6px;scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--muted),transparent 65%) transparent;overscroll-behavior:contain;min-height:0;flex:1 1 auto}
+#history-cluster-list::-webkit-scrollbar{width:6px}
+#history-cluster-list::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--muted),transparent 65%);border:1px solid var(--panel);border-radius:4px}
+#history-cluster-list li+li{border-top:1px solid color-mix(in srgb,var(--line),transparent 55%)}
+#history-cluster-dialog #history-cluster-list .history-cluster-event{display:grid;grid-template-columns:84px minmax(0,1fr) 10px;align-items:start;gap:9px;width:100%;min-height:38px;padding:8px 12px;border:0;border-radius:5px;background:transparent;font:13px/1.38 system-ui;text-align:left}
+#history-cluster-list .history-cluster-event:hover{background:color-mix(in srgb,var(--wash),transparent 30%)}
+#history-cluster-list .history-cluster-event-date{grid-column:auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font:500 11.5px/1.6 system-ui;color:var(--muted);font-variant-numeric:tabular-nums}
+#history-cluster-list .history-cluster-event-title{min-width:0;font:13px/1.38 system-ui;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+#history-cluster-list .history-cluster-open-icon{color:var(--muted);font:17px/1.1 system-ui;text-align:center}
+#history-cluster-actions{padding:5px 11px;gap:6px;border-color:var(--rule);justify-content:flex-end;flex-wrap:wrap}
+#history-cluster-dialog[data-anchor-side=above] #history-cluster-actions{border-top:0;border-bottom:1px solid var(--rule)}
+#history-cluster-zoom{min-height:26px;padding:3px 6px;font:500 11.5px system-ui;color:var(--muted);background:transparent;border:1px solid var(--rule);border-radius:5px}
+#history-cluster-zoom:hover{background:var(--wash);color:var(--accent)}
+#history-cluster-status:not(:empty){flex-basis:100%;font:12px/1.35 system-ui;color:var(--accent)}
+@media(max-width:360px){#history-cluster-dialog #history-cluster-list{padding-inline:4px}#history-cluster-dialog #history-cluster-list .history-cluster-event{grid-template-columns:73px minmax(0,1fr) 9px;gap:6px;padding-inline:7px}}
+#history-outside{max-width:1240px;margin:0 auto 12px;color:var(--muted)}
+#history-outside-list{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin:0;padding:0 2px}
+#history-outside-list .history-outside-button{display:inline-flex;align-items:center;gap:7px;min-height:32px;padding:5px 9px;border:1px solid var(--rule);border-radius:6px;background:var(--panel);color:var(--ink);font:600 12px/1.35 system-ui;white-space:normal}
+#history-outside-list .history-outside-button[data-direction=later]{margin-left:auto}
+#history-outside-list .history-outside-button:is(:hover,:focus-visible){background:var(--wash);border-color:var(--accent)}
+.history-outside-arrow{font:20px/1 system-ui;color:var(--accent)}
+.history-outside-years{font:450 11px/1.35 system-ui;color:var(--muted);font-variant-numeric:tabular-nums}
+.history-range-band[data-year-point]{background:var(--accent);border:0;border-radius:1px}
+#history-status[data-range-hint]{font:12px/1.4 system-ui;color:var(--accent)}
+
+/* Writer-first Library: one context, one create menu, one workspace switch. */
+#pf-drive #pfd-close[hidden],#pf-drive #pfd-info[hidden],#pf-drive #pfd-details[hidden]{display:none!important}
+#pf-drive .pfd-panel .pfd-pathline{align-items:center;min-height:38px;padding-bottom:8px;border-bottom:1px solid var(--rule);gap:10px}
+#pf-drive .pfd-crumb-trail button{max-width:170px;overflow:hidden;text-overflow:ellipsis;min-height:30px}
+#pf-drive .pfd-crumb-current{min-height:32px;max-width:min(65%,480px)}
+#pf-drive .pfd-panel .pfd-filterline{min-height:34px;padding:5px 0 7px;flex-wrap:wrap;overflow:visible;gap:7px}
+#pf-drive .pfd-manuscript-summary{font:12px/1.4 system-ui;color:var(--muted);overflow-wrap:anywhere;min-width:0}
+#pf-drive .pfd-filterline #pfd-storage{margin-left:auto;white-space:normal;min-width:0}
+@media(max-width:510px){
+ #pf-drive .pfd-panel .pfd-pathline{flex-wrap:nowrap;gap:6px}
+ #pf-drive .pfd-crumbs{flex:1 1 auto;min-width:0}
+ #pf-drive .pfd-crumb-current{max-width:min(68%,168px);font-size:18px}
+ #pf-drive .pfd-crumbs button:last-child{font-size:18px}
+ #pf-drive .pfd-crumb-trail button{max-width:120px}
+ #pf-drive .pfd-filterline #pfd-storage{font-size:11px}
+ #pf-drive .pfd-manuscript-summary{font-size:11px}
+}
+
+/* Timeline: two intentional command rows and a nonmodal event editor in flow. */
+body main#history-view .history-header{
+  display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;align-items:center;
+  gap:11px 14px;margin-bottom:9px;padding-bottom:9px;
+}
+#history-view .history-header h1{grid-column:1;grid-row:1;margin:0;min-width:0}
+#history-view .history-header .history-controls{display:contents}
+#history-view .history-header .history-actions{grid-column:2;grid-row:1;justify-content:flex-end;gap:7px}
+#history-view .history-header #history-range{
+  grid-column:1/-1;grid-row:2;justify-content:flex-start;align-items:center;flex-wrap:wrap;gap:6px;
+  padding-top:7px;border-top:1px solid var(--rule);width:100%;
+}
+#history-view .history-header #history-fit{margin-left:6px}
+#history-view .history-header :is(button,.history-range label){min-height:30px}
+#history-view .history-header .history-actions button{padding-inline:10px}
+#history-view #history-event-dialog[data-inline]:not([open]){display:none}
+#history-view #history-event-dialog[data-inline][open]{
+  display:block;position:relative;inset:auto;width:100%;height:auto;max-width:1240px;max-height:none;
+  box-sizing:border-box;margin:12px auto 8px;padding:14px 16px;overflow:visible;
+  border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);box-shadow:none;
+}
+#history-event-dialog[data-inline] #history-event-form{
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(92px,130px) minmax(104px,152px);gap:8px 10px;align-items:start;
+}
+#history-event-dialog[data-inline] #history-event-heading{grid-column:1;grid-row:1;align-self:center;font:normal 20px/1.3 var(--folio);margin:0}
+#history-event-dialog[data-inline] #event-reference-images{grid-column:1/-1;margin:1px 0;order:3}
+#history-event-dialog[data-inline] #event-reference-images:empty{display:none}
+#history-event-dialog[data-inline] #history-event-form>label{display:flex;flex-direction:column;min-width:0;gap:3px;margin:0;font:12px/1.4 system-ui;color:var(--muted)}
+#history-event-dialog[data-inline] #history-event-form>label input,#history-event-dialog[data-inline] #history-event-form>label textarea{width:100%;min-width:0;box-sizing:border-box;padding:6px 8px;background:var(--surface);border:1px solid var(--line);border-radius:5px;color:var(--ink);font:14px/1.4 system-ui}
+#history-event-dialog[data-inline] #history-event-form>.history-event-text-field{grid-column:1/-1}
+#history-event-dialog[data-inline] #history-event-text{min-height:60px;height:72px;resize:vertical}
+#history-event-dialog[data-inline] #history-event-status{grid-column:1/-1;order:4;margin:0}
+#history-event-dialog[data-inline] #history-event-status:empty{display:none}
+#history-event-dialog[data-inline] .dialog-actions{grid-column:2/-1;grid-row:1;order:0;margin:0;display:flex;flex-wrap:wrap;gap:7px;align-items:center;justify-content:flex-end}
+#history-event-dialog[data-inline] .dialog-actions #trash-history-event{margin:0 auto 0 0}
+#history-event-dialog[data-inline] .dialog-actions button{min-height:30px}
+#history-view :is(.history-event,.history-cluster)[data-history-selected]{
+  border-color:var(--accent);background:var(--tone);
+}
+@media(max-width:640px){
+  #history-view .history-header{gap:8px}
+  #history-view .history-header #history-fit{margin-left:0}
+  #history-view #history-event-dialog[data-inline][open]{padding:11px}
+  #history-event-dialog[data-inline] #history-event-form{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:7px}
+  #history-event-dialog[data-inline] .history-event-title-field{grid-column:1/-1}
+  #history-event-dialog[data-inline] .dialog-actions{grid-column:2/-1;gap:4px}
+  #history-event-dialog[data-inline] .dialog-actions button{font-size:12px;padding-inline:7px}
+}
+@media(max-width:480px){
+  #history-event-dialog[data-inline] #history-event-heading{grid-column:1/-1}
+  #history-event-dialog[data-inline] .dialog-actions{grid-column:1/-1;grid-row:2}
+}
+@media(max-width:390px){
+  #history-view .history-header{grid-template-columns:minmax(0,1fr) auto}
+  #history-view .history-header .history-actions button{padding-inline:6px;font-size:11px}
+}
+
+/* Vision: one selected panel and one presentation collection. */
+#vision-view .vision-tabs{width:max-content;max-width:100%;margin-bottom:14px}
+#vision-view .vision-tabs button{min-width:0;padding-inline:20px;white-space:nowrap}
+#vision-view :is(#vision-focus,#vision-images-panel,#vision-awards)[hidden]{display:none!important}
+#vision-view #vision-focus:not([hidden]){margin-top:0}
+#vision-view #vision-awards[data-collection-review]{background:transparent;border:0;padding:0}
+#vision-view #vision-awards[data-collection-review] :is(#awards-grid,#awards-empty){display:none!important}
+#vision-view #vision-awards[data-collection-review] .astra-collection-heading{margin:0 0 10px}
+#vision-view #vision-awards[data-collection-review] .astra-collection-preview{margin-bottom:12px}
+#vision-view #vision-awards[data-collection-review] .awards-body{border-top:1px solid var(--rule);padding-top:9px}
+#vision-view #vision-awards[data-collection-review] .award-earned-link{background:transparent;border:0;padding:0;color:var(--accent);cursor:pointer;text-align:left}
+#vision-view #vision-awards[data-collection-review] #awards-goals>summary{font:600 13px system-ui;padding:6px 0}
+@media(max-width:480px){#vision-view .vision-tabs{width:100%}#vision-view .vision-tabs button{flex:1 1 auto;padding-inline:8px;font-size:11px}}
+/* Shared workspace switch consistently provides Write; story already belongs
+   to the accessible switch context and named Library sidebar. */
+.astra-bar :is(.astra-story-label,.astra-back)[hidden]{display:none!important}
+/* Focus Music has its own spacious canvas; no independent animation switch. */
+#vision-view #vision-focus #focus-motion[hidden]{display:none!important}
+#vision-view #vision-focus .focus-stage{margin-top:0;height:clamp(180px,45dvh,420px)}
+#vision-view #vision-focus .vision-control-row{justify-content:flex-start;gap:8px 20px}
+
+/* Narrow Focus: reserve real vertical space for the same optional Assist
+   controls instead of covering the manuscript or changing its line width. */
+body:has(#app[data-quiet][data-focus-assist-drawer]){
+  --focus-drawer-height:min(clamp(156px,38dvh,276px),calc(100dvh - 132px));
+}
+body #app[data-quiet][data-focus-assist-drawer].app{
+  box-sizing:border-box;padding-bottom:calc(var(--focus-drawer-height) + 16px)!important;
+}
+body #app[data-quiet][data-focus-assist][data-focus-assist-drawer] .side:has(#panel){
+  position:fixed!important;top:auto!important;bottom:8px!important;left:8px!important;right:8px!important;
+  width:auto!important;height:var(--focus-drawer-height)!important;min-height:0!important;
+  max-height:var(--focus-drawer-height)!important;box-sizing:border-box!important;overflow:hidden;
+}
+body #app[data-quiet][data-focus-assist-drawer] #panel{
+  overflow-y:auto!important;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:thin;
+}
+body #app[data-quiet][data-focus-assist-drawer] #panel .astra-inspector{
+  flex:none;max-height:none;overflow:visible;margin:8px 14px 4px;padding-bottom:7px;
+}
+body #app[data-quiet][data-focus-assist-drawer] #panel #output{
+  flex:none;max-height:none;overflow:visible;min-height:0;
+}
+body #app[data-quiet][data-focus-assist-drawer] #panel #output:empty{display:none}
+body #app[data-quiet][data-focus-assist-drawer] #suggestion-controls{flex:none}
+body:has(#app[data-quiet][data-focus-assist-drawer]) #writing-toolbar :is(#strip-status,#tab-order-status):not(:empty){
+  bottom:calc(var(--focus-drawer-height) + 18px);
+}
+
+/* Successor setup reuses existing provider picker and one-word-mirror dialog. */
+#ai-integration-menu #gemini-resume:not([hidden]){justify-self:start;border:1px solid var(--line);border-radius:6px;min-height:32px;padding:6px 10px;color:var(--accent)}
+#mirror-settings-dialog .mirror-preview-path{color:var(--ink);font-weight:600;overflow-wrap:anywhere;margin-bottom:5px}
+#mirror-settings-dialog #drive-mirror-status{margin:8px 0 12px;color:var(--accent)}
+#mirror-settings-dialog #drive-mirror-toggle:not([hidden]){border:1px solid var(--line);border-radius:6px;color:var(--accent);white-space:normal}
+#mirror-settings-dialog .dialog-actions{flex-wrap:wrap;gap:6px}
+
+/* One level, consistent control height in the Vision visuals and Theme rows. */
+#vision-view #vision-focus .vision-control-row{align-items:center;gap:10px 20px;margin-top:12px}
+#vision-view #vision-focus .focus-caption{margin-top:0;align-items:center;min-width:0}
+#vision-view #vision-focus .focus-caption label{font:13px system-ui;line-height:1.3}
+#vision-view #vision-focus .focus-caption :is(select,button),
+#vision-view .vision-theme :is(select,button){box-sizing:border-box;height:35px;min-height:35px;max-height:35px;padding:5px 10px;font:13px system-ui;line-height:1.2}
+#vision-view .vision-theme{align-items:center;gap:7px}
+#vision-view .vision-theme button{min-width:35px;display:grid;place-items:center}
+#pf-drive .pfd-barEnd #pfd-assemble{width:auto;max-width:172px;padding:0 10px;font:12px system-ui;white-space:nowrap;border:1px solid var(--rule);color:var(--muted);background:transparent;opacity:.66;cursor:not-allowed}
+@media(max-width:700px){#pf-drive .pfd-barEnd #pfd-assemble{display:none}}
+
+/* One-shot Assist and concise project AI settings. */
+#app #modes button[data-armed]{border-color:var(--accent);box-shadow:inset 0 -2px var(--accent)}
+#app-options #secure-local-controls{border:1px solid var(--rule);padding:8px 10px;border-radius:8px;background:var(--surface)}
+#app-options #secure-local-controls .provider-option{display:flex;align-items:center;gap:7px;margin:0}
+#app-options #secure-local-controls input{width:auto;min-height:0;margin:0;accent-color:var(--accent)}
+#app-options #secure-local-status{font:12px/1.4 system-ui;margin:6px 0 0;color:var(--muted)}
+#ai-integration-menu #ai-integration-status:not([hidden]){font:600 13px/1.4 system-ui;padding:7px 0;margin:2px 0 5px}
+#ai-integration-menu #gemini-disconnect:not([hidden]){width:auto;max-width:100%;padding:6px 11px;min-height:32px;border:1px solid var(--rule);border-radius:7px;justify-self:start}
+#ai-integration-menu #gemini-privacy:not([hidden]){font:12px/1.4 system-ui;margin:9px 0 0;padding-top:8px}
+#pf-drive #pfd-library-warning:not([hidden]){padding:5px 9px;border-left:2px solid var(--accent);color:var(--ink);background:var(--wash);font-size:.8rem}
+
+#pf-drive .pfd-search-icon{display:grid;place-items:center;width:25px;flex:none;color:var(--muted)}
