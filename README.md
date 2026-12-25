@@ -6,43 +6,39 @@ This is an early **source-only developer beta**, not a finished production relea
 
 **Platform and display:** Tested on an Apple Silicon Mac (macOS 27.3) with a desktop Chromium browser. The screenshots below show the desktop layout. Intel Macs, older macOS versions, Windows, Linux, other browsers and mobile displays have not yet been verified.
 
-## Preview
+## V2 development preview
 
-Actual 1440 × 900 desktop screenshots of the public source beta, using the fictional story *Signals at Low Tide*. The scenic artwork is original illustrative imagery added to the demo through the app's image-reference tools, not built-in image generation. Awards shows the public demo's sample milestone designs, not earned rewards.
+Nine screenshots from the private V2 Mac app, using a fictional demo story. The public beta shares its core writing and planning workflows; its appearance and some features differ.
+
+**Public beta:** writing, recovery, Library, Storyboard, Timeline, image references and optional local AI Assist. **V2-only:** music playback, Voice, image generation, cloud AI and illustrated awards.
 
 ### Writing
 
-![Writing in Proseform](docs/screenshots/demo-writing.png)
+![V2 writing workspace](docs/screenshots/v2-development/01-Writing.png)
 
-### Library — chapters, scenes and reference notes
-
-![Manuscript Library in Proseform](docs/screenshots/demo-library.png)
-
-| Storyboard — scenes and visual references | Timeline — dated events and linked images |
+| Library — chapters, scenes and reference notes | Storyboard — scenes and visual references |
 |---|---|
-| ![Storyboard](docs/screenshots/demo-storyboard.png) | ![Timeline with selected event](docs/screenshots/demo-timeline.png) |
-| **Vision Board — image references** | **Awards — fictional milestone preview** |
-| ![Vision Board](docs/screenshots/demo-images.png) | ![Awards sample collection](docs/screenshots/demo-awards.png) |
+| ![V2 manuscript library](docs/screenshots/v2-development/02-Library.png) | ![V2 illustrated story cards](docs/screenshots/v2-development/03-Storyboard.png) |
+| **Timeline — dated events** | **Vision — image references** |
+| ![V2 timeline](docs/screenshots/v2-development/04-Timeline.png) | ![V2 image references](docs/screenshots/v2-development/06-Vision-Images.png) |
 
-## V2 development preview
+### Local writing Assist
 
-These additional screenshots show the separate private Mac development edition, with its populated fictional demo. They communicate the direction of Proseform, **not the feature set of the public beta**. Music playback and visualizer, cloud AI integrations, and the illustrated award collection shown here are not included in the public source release. The Assist screenshots below show genuine local Gemma 4 E4B responses in this V2 design, using original fictional demo text. The same local model integration also works in the public source beta. These are selected examples; results vary.
+Real local Gemma 4 E4B results via LM Studio. Both tools are available in the public beta; results vary.
 
-| Assist — Word finder | Assist — Rephrase |
+| Word finder | Rephrase |
 |---|---|
 | ![V2 Word finder showing a real local result](docs/screenshots/v2-development/08-Word-Finder.png) | ![V2 Rephrase showing two real local results](docs/screenshots/v2-development/09-Rephrase.png) |
 
-| Writing | Library |
+### Additional V2 development features
+
+The public beta has silent Focus visuals and neutral award samples. The illustrated awards below are demo designs, not earned achievements.
+
+| Focus Music — private V2 only | Illustrated awards — private V2 only |
 |---|---|
-| ![V2 writing workspace](docs/screenshots/v2-development/01-Writing.png) | ![V2 manuscript library](docs/screenshots/v2-development/02-Library.png) |
-| **Storyboard** | **Timeline** |
-| ![V2 illustrated story cards](docs/screenshots/v2-development/03-Storyboard.png) | ![V2 timeline](docs/screenshots/v2-development/04-Timeline.png) |
-| **Vision — Focus Music** | **Vision — Images** |
-| ![V2 music visualizer](docs/screenshots/v2-development/05-Vision-Focus-Music.png) | ![V2 image references](docs/screenshots/v2-development/06-Vision-Images.png) |
+| ![V2 music visualizer](docs/screenshots/v2-development/05-Vision-Focus-Music.png) | ![V2 illustrated award collection](docs/screenshots/v2-development/07-Vision-Awards.png) |
 
-**Vision — Awards** (sample designs, not earned achievements)
-
-![V2 illustrated award collection](docs/screenshots/v2-development/07-Vision-Awards.png)
+See [NOTICE.md](NOTICE.md) for the screenshot and artwork licensing distinctions.
 
 ## Get started
 
@@ -102,4 +98,4 @@ See [TESTING.md](TESTING.md), [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](
 
 ## License
 
-The cleared source code is licensed under MIT; see LICENSE and NOTICE.md. No model weights, third-party executable software or proprietary private assets are included. The native build guide includes separate dependency notices.
+The cleared source code is licensed under MIT; see LICENSE and NOTICE.md. No model weights, third-party executable software or underlying private artwork assets are included. The screenshot previews do not grant a separate artwork license. The native build guide includes separate dependency notices.
