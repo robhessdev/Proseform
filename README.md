@@ -1,4 +1,4 @@
-# Proseform V2 — source beta
+# Proseform v2 — source beta
 
 Proseform is a local-first fiction writing workspace. Organize independent stories, write and recover drafts, and use local planning tools without creating an account or connecting a cloud service.
 
