@@ -14,6 +14,10 @@ Actual 1440 × 900 desktop screenshots of the public source beta, using the fict
 
 ![Writing in Proseform](docs/screenshots/demo-writing.png)
 
+### Library — chapters, scenes and reference notes
+
+![Manuscript Library in Proseform](docs/screenshots/demo-library.png)
+
 | Storyboard — scenes and visual references | Timeline — dated events and linked images |
 |---|---|
 | ![Storyboard](docs/screenshots/demo-storyboard.png) | ![Timeline with selected event](docs/screenshots/demo-timeline.png) |
