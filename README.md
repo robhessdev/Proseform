@@ -8,13 +8,17 @@ This is an early **source-only developer beta**, not a packaged Mac application 
 
 ## Preview
 
-Actual screenshots from the verified public source beta, using its fictional demonstration project and geometric placeholder imagery.
+Actual 1440 × 900 desktop screenshots of the public source beta, using the fictional story *Signals at Low Tide*. The scenic artwork is original illustrative imagery added to the demo through the app's image-reference tools, not built-in image generation. Awards shows the public demo's sample milestone designs, not earned rewards.
+
+### Writing
 
 ![Writing in Proseform](docs/screenshots/demo-writing.png)
 
-| Storyboard | Timeline | Vision Board |
-|---|---|---|
-| ![Storyboard](docs/screenshots/demo-storyboard.png) | ![Timeline](docs/screenshots/demo-timeline.png) | ![Vision Board](docs/screenshots/demo-images.png) |
+| Storyboard — scenes and visual references | Timeline — dated events and linked images |
+|---|---|
+| ![Storyboard](docs/screenshots/demo-storyboard.png) | ![Timeline with selected event](docs/screenshots/demo-timeline.png) |
+| **Vision Board — image references** | **Awards — fictional milestone preview** |
+| ![Vision Board](docs/screenshots/demo-images.png) | ![Awards sample collection](docs/screenshots/demo-awards.png) |
 
 ## Get started
 
