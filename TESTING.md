@@ -37,3 +37,9 @@ Runtime verified at source checkpoint `1eaf5fa2e8a7d1912bb2ebf531bb5e016c00ca85`
 - Local AI default Off and explicit Connect/Disconnect and suggestion request verified with a mock model transport; no real local-model inference was performed on this public snapshot. No cloud AI, image generation, speech/audio playback, Drive sync, native packaging or actual owner library access occurred.
 
 These results apply to the tested source runtime and disposable fictional profile. Other operating systems, older macOS releases, other browsers and general model quality remain unverified.
+
+## Native wrapper source checkpoint
+
+The local-review Mac wrapper source at `7836087342ba510633028c3a6faa235a4df7abe0` passed 91 offline fixture tests (zero failures/skips), plus five independent native-entrypoint API groups covering story separation, revisions, Word export, shutdown archives and reopening. The earlier sealed Apple Silicon local-review app was exercised through native launch, edit, save, normal quit and reopening. These are local and fixture results, not verification of normal downloaded installation. The ad-hoc-signed review bundle was rejected by Gatekeeper; Developer ID and notarization are not available yet. Do not bypass platform security.
+
+The source CI workflow runs the offline fictional fixtures with the pinned tested Python version on a macOS ARM64 GitHub runner. It checks for failing/skipped tests and guards in-process non-loopback connection attempts; it is not an OS network sandbox or a native-package/notarization test. Check the actual Actions result for the revision; the workflow is not evidence of a passed hosted run until it completes.

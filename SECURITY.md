@@ -2,9 +2,9 @@
 
 ## Reporting
 
-Please report suspected authorization failures, cross-story access, unexpected external requests, data loss or recovery problems privately through the project's security reporting channel if it is enabled. Do not publicly disclose a working exploit or submit real manuscripts, credentials, opening codes, browser session tokens, private logs or a full workspace.
+Please report suspected authorization failures, cross-story access, unexpected external requests, data loss or recovery problems privately through [private vulnerability reporting](https://github.com/robhessdev/Proseform/security/advisories/new). Do not publicly disclose a working exploit or submit real manuscripts, credentials, opening codes, browser session tokens, private logs or a full workspace.
 
-Use a minimal fictional two-story fixture and include the exact source revision, OS/browser/Python versions, steps, expected and observed results. If no private reporting channel is available yet, ask the maintainer for a secure channel before sharing sensitive details.
+Use a minimal fictional two-story fixture and include the exact source revision, OS/browser/Python versions, steps, expected and observed results. If that channel is inaccessible, ask the maintainer for a secure channel before sharing sensitive details.
 
 ## Boundaries
 

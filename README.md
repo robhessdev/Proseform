@@ -2,7 +2,7 @@
 
 Proseform is a local-first fiction writing workspace. Organize independent stories, write and recover drafts, and use local planning tools without creating an account or connecting a cloud service.
 
-This is an early **source-only developer beta**, not a packaged Mac application or a finished production release. Keep an independent copy of important writing while trying it. The native Mac app, mobile apps and installers are not part of this release.
+This is an early **source-only developer beta**, not a finished production release. Keep an independent copy of important writing while trying it. A separate [native Mac local-review build guide](macos/README.md) is included for developers; no notarized installer or mobile app is available yet.
 
 **Platform and display:** Tested on an Apple Silicon Mac (macOS 27.3) with a desktop Chromium browser. The screenshots below show the desktop layout. Intel Macs, older macOS versions, Windows, Linux, other browsers and mobile displays have not yet been verified.
 
@@ -22,7 +22,7 @@ Actual 1440 × 900 desktop screenshots of the public source beta, using the fict
 
 ## Get started
 
-You need Python 3.10 or newer and a current desktop browser. The source launcher targets POSIX systems; see the tested-platform notes before assuming compatibility. No paid account, model weights or additional Python packages are needed for the basic writing experience.
+Use Python 3.15.2 (the verified version) and a current desktop Chromium browser. Other Python versions and operating systems are unverified. No paid account, model weights or additional Python packages are needed for the basic writing experience.
 
 1. Download or clone this source repository and open Terminal in its top-level folder.
 2. Check that Python is available:
@@ -78,4 +78,4 @@ See [TESTING.md](TESTING.md), [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](
 
 ## License
 
-The cleared source code is licensed under MIT; see LICENSE and NOTICE.md. No model weights, third-party software or proprietary private assets are included.
+The cleared source code is licensed under MIT; see LICENSE and NOTICE.md. No model weights, third-party executable software or proprietary private assets are included. The native build guide includes separate dependency notices.

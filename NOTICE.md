@@ -4,7 +4,7 @@ The license in this repository covers the owner-approved public source code. It 
 
 ## Included public source
 
-This developer beta is distributed as reviewed Python, HTML, CSS and JavaScript source and synthetic test/demo material. The source edition does not redistribute a native application, a Python interpreter, Rust/Tauri binaries, PyInstaller, Swift helpers, a browser, LM Studio, model weights, private image collections, audio, private runtime data or credential material.
+This developer beta is distributed as reviewed Python, HTML, CSS and JavaScript source and synthetic test/demo material. The source edition does not redistribute a native application, a Python interpreter, Rust/Tauri binaries, PyInstaller, compiled Swift helpers, a browser, LM Studio, model weights, private image collections, audio, private runtime data or credential material.
 
 No third-party Python runtime packages are required for the basic published browser path. The intended runtime uses the Python standard library and the user's existing desktop browser. The source-only release does not vendor browser libraries.
 
@@ -18,8 +18,8 @@ No third-party Python runtime packages are required for the basic published brow
 
 Use the separate license and terms of each dependency. Local models may have their own usage or redistribution conditions. No model license or entitlement is granted by this repository.
 
-Native packaging, bundled third-party binaries, public binary signing/notarization and asset clearance would require a separate dependency and notice review before any future binary release.
+The original native Mac wrapper sources and build instructions are included. See [native runtime notices](macos/ThirdParty/README.md) for the local-review bundle dependency inventory. Redistribution of a compiled bundle is a separate decision; public binary signing, notarization and a verified download install remain outstanding.
 
 ## Neutral demo imagery
 
-The included demonstration and award images are newly constructed simple geometric placeholder illustrations, not copies of the private artwork. They carry no embedded artist, location or prior-image metadata. User-added images remain the user’s responsibility.
+The included runtime demonstration and award images are newly constructed geometric placeholders, not copies of private artwork. The separate README screenshots show original illustrative scenery added as fictional demo references; those illustrations are not the default runtime assets. User-added images remain the user’s responsibility.
