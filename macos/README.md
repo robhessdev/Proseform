@@ -4,7 +4,7 @@ The browser source beta can run without a native build. This folder adds a minim
 
 ## Build a local review app
 
-Requirements: Apple Silicon Mac, macOS 15.4 or later, compatible Xcode command-line tools, and a Python build environment with PyInstaller 6.22.3. The currently verified build toolchain uses Python 3.15.2. The app itself bundles its public Python service; a person opening the staged Mac app does not need Terminal or Python installed separately.
+Requirements: Apple Silicon Mac, compatible Xcode command-line tools, and a Python build environment with PyInstaller 6.22.3. The minimum deployment target is macOS 15.4; the verified runtime is macOS 27.3, and older versions have not been tested. The verified build toolchain uses Python 3.15.2. Run these commands from the repository root. The app itself bundles its public Python service; a person opening the staged Mac app does not need Terminal or Python installed separately.
 
 Prepare a separate build environment if needed:
 

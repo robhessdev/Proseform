@@ -24,11 +24,11 @@ Nine screenshots from the private V2 Mac app, using a fictional demo story. The 
 
 ### Local writing Assist
 
-Real local Gemma 4 E4B results via LM Studio. Both tools are available in the public beta; results vary.
+Real local Gemma 4 E4B results via LM Studio. Word helper suggests a precise word for highlighted text (labeled Word finder in this preview). Both tools are available in the public beta; results vary.
 
-| Word finder | Rephrase |
+| Word helper | Rephrase |
 |---|---|
-| ![V2 Word finder showing a real local result](docs/screenshots/v2-development/08-Word-Finder.png) | ![V2 Rephrase showing two real local results](docs/screenshots/v2-development/09-Rephrase.png) |
+| ![V2 Word helper showing a real local result](docs/screenshots/v2-development/08-Word-Finder.png) | ![V2 Rephrase showing two real local results](docs/screenshots/v2-development/09-Rephrase.png) |
 
 ### Additional V2 development features
 
@@ -82,7 +82,7 @@ The public beta focuses on independent story workspaces, local writing and recov
 
 The opening-code/session mechanism binds requests to the exact loopback origin and current server launch. It protects the local app against ordinary unauthorized browser clients. It is not an operating-system sandbox or a defense against malware that can access your files, browser or memory. Your browser, its extensions, the OS and external software have their own privacy behavior.
 
-**Tested environment:** Apple Silicon Mac, macOS 27.3, Python 3.15.2 and Chromium. The initial source snapshot passed 83 offline fixture tests and seven independent actual browser groups, including opening-code authorization, unauthenticated rejection, local writing/reload, story separation, populated planning boards, manual image references, Word download and shutdown archive integrity. The initial automated Local attachment and suggestion flow used mock transport. Subsequent isolated, user-facing tests on the same Mac connected an already-loaded Gemma 4 E4B in LM Studio and returned actual Word finder, Rephrase, Add a detail and New direction results on synthetic text. Model output varied, and one detail response had punctuation problems. No hosted service was used in those checks. This browser source path does not require native Mac packaging or Xcode. Older macOS versions, other browsers, Windows, Linux and Intel Macs remain unverified.
+**Tested environment:** Apple Silicon Mac, macOS 27.3, Python 3.15.2 and Chromium. The initial source snapshot passed 83 offline fixture tests and seven independent actual browser groups, including opening-code authorization, unauthenticated rejection, local writing/reload, story separation, populated planning boards, manual image references, Word download and shutdown archive integrity. The initial automated Local attachment and suggestion flow used mock transport. Subsequent isolated, user-facing tests on the same Mac connected an already-loaded Gemma 4 E4B in LM Studio and returned actual Word helper, Rephrase, Add a detail and New direction results on synthetic text. Model output varied, and one detail response had punctuation problems. No hosted service was used in those checks. This browser source path does not require native Mac packaging or Xcode. Later native-wrapper source passed all 91 offline fixture tests locally; a full hosted CI pass has not yet been verified (see [TESTING.md](TESTING.md)). Older macOS versions, other browsers, Windows, Linux and Intel Macs remain unverified.
 
 ## Tests and contributing
 
