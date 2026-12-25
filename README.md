@@ -14,14 +14,6 @@ Actual 1440 × 900 desktop screenshots of the public source beta, using the fict
 
 ![Writing in Proseform](docs/screenshots/demo-writing.png)
 
-### Assist — actual local AI examples
-
-These screenshots use original fictional demo prose and genuine Gemma 4 E4B responses from an already-loaded LM Studio instance. Writers choose whether to apply or copy a suggestion. These selected examples illustrate the feature; model quality varies and not every response is useful.
-
-| Word finder — finding the word “petrichor” | Rephrase — alternate sentence phrasings |
-|---|---|
-| ![Word finder with highlighted prose and a real local result](docs/screenshots/demo-word-finder.png) | ![Rephrase with highlighted prose and two actual local results](docs/screenshots/demo-rephrase.png) |
-
 ### Library — chapters, scenes and reference notes
 
 ![Manuscript Library in Proseform](docs/screenshots/demo-library.png)
@@ -34,9 +26,11 @@ These screenshots use original fictional demo prose and genuine Gemma 4 E4B resp
 
 ## V2 development preview
 
-These additional screenshots show the separate private Mac development edition, with its populated fictional demo. They communicate the direction of Proseform, **not the feature set of the public beta**. Music playback and visualizer, cloud AI integrations, and the illustrated award collection shown here are not included in the public source release. The Assist screenshot shows selection-based tools with AI off; it does not claim a live model response.
+These additional screenshots show the separate private Mac development edition, with its populated fictional demo. They communicate the direction of Proseform, **not the feature set of the public beta**. Music playback and visualizer, cloud AI integrations, and the illustrated award collection shown here are not included in the public source release. The Assist screenshots below show genuine local Gemma 4 E4B responses in this V2 design, using original fictional demo text. The same local model integration also works in the public source beta. These are selected examples; results vary.
 
-![Writing with the optional Assist panel](docs/screenshots/v2-development/08-Writing-Assist.png)
+| Assist — Word finder | Assist — Rephrase |
+|---|---|
+| ![V2 Word finder showing a real local result](docs/screenshots/v2-development/08-Word-Finder.png) | ![V2 Rephrase showing two real local results](docs/screenshots/v2-development/09-Rephrase.png) |
 
 | Writing | Library |
 |---|---|
