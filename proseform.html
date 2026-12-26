@@ -3159,6 +3159,45 @@ let draft = null, dirty = false, saving = null, saveTimer = null, conflict = fal
 const bufferKey = id => `write4d-buffer-${id}`;
 const unresolvedKey = id => bufferKey(id) + '-unresolved';
 let pendingRecovery = null;
+// Destructive/recovery operations have one owner until their acknowledgement
+// and any guarded reload settle. Native close and story switching must wait.
+let draftMutation=null,nativeClosePending=false;
+function draftMutationBlocked(){return !!draftMutation||nativeClosePending;}
+function beginDraftMutation(label){
+  if(draftMutationBlocked()){flash('Finish the current draft operation before continuing.');return null;}
+  const operation={label,story:activeStory?.id};draftMutation=operation;return operation;
+}
+function endDraftMutation(operation){if(draftMutation===operation)draftMutation=null;}
+function editorCheckpoint(){
+  return {draft,id:draft?.id,revision:draft?.revision,story:activeStory?.id,sequence:openSequence,
+    title:titleInput.value,text:readEditor().text,dirty,conflict,recovery:pendingRecovery};
+}
+function editorMatches(checkpoint,checkSequence=true){
+  return !!checkpoint&&draft===checkpoint.draft&&draft?.id===checkpoint.id&&draft?.revision===checkpoint.revision
+    &&activeStory?.id===checkpoint.story&&(!checkSequence||openSequence===checkpoint.sequence)
+    &&titleInput.value===checkpoint.title&&readEditor().text===checkpoint.text
+    &&dirty===checkpoint.dirty&&conflict===checkpoint.conflict&&pendingRecovery===checkpoint.recovery;
+}
+function cleanEditor(){return !dirty&&!conflict&&!pendingRecovery;}
+function preserveChangedEditor(checkpoint,affectedIds){
+  // An acknowledgement is not consent to replace newer editor content. If
+  // the modified server draft is still open, preserve later text as recovery
+  // rather than auto-saving against a now-obsolete revision.
+  if(!checkpoint||!draft||draft.id!==checkpoint.id||activeStory?.id!==checkpoint.story||!affectedIds.includes(draft.id))return;
+  if(titleInput.value!==checkpoint.title||readEditor().text!==checkpoint.text||dirty){
+    dirty=true;conflict=true;clearTimeout(saveTimer);const buffered=bufferEdits();setSaveState('Not saved');
+    stripStatus.textContent=buffered
+      ?'The draft changed during an operation. Your current text and recovery copy are kept; review the saved revision before continuing.'
+      :'The draft changed during an operation. Recovery storage is unavailable. Keep this window open and copy your current text somewhere safe.';
+  }
+}
+async function reloadMutationResult(id,checkpoint,operation,affectedIds){
+  const valid=checkSequence=>draftMutation===operation&&editorMatches(checkpoint,checkSequence)&&cleanEditor();
+  if(!valid(true)){preserveChangedEditor(checkpoint,affectedIds);return false;}
+  await openDraft(id,()=>valid(false),operation);
+  if(draft?.id===id&&draft!==checkpoint.draft)return true;
+  preserveChangedEditor(checkpoint,affectedIds);return false;
+}
 const recoveryWriter = crypto.randomUUID();
 let recoverySequence = 0, editRecovery = null;
 const protectedRecoveries = new Map();
@@ -3575,7 +3614,10 @@ function saveOnLeave() {
 }
 document.addEventListener('visibilitychange', () => { if (document.hidden) save(); });
 window.addEventListener('pagehide', saveOnLeave);
-window.addEventListener('beforeunload', event => { if (dirty && !conflict) { saveOnLeave(); event.preventDefault(); } });
+window.addEventListener('beforeunload', event => {
+  if(draftMutation){if(dirty)bufferEdits();event.preventDefault();event.returnValue='';return;}
+  if(dirty && !conflict){saveOnLeave();event.preventDefault();}
+});
 function updateContentsTitle() {
   if (!draft) return;
   const label = titleInput.value.trim() || 'Untitled';
@@ -3677,7 +3719,7 @@ by('folder-remove').onclick=async()=>{
  if(await confirmAction(`Remove ${folder.path} and its subfolders? ${count} documents will remain intact and move to ${folderState.folders.find(f=>f.id===destination)?.path || 'Library root'}. This folder operation can be recovered.`,'Remove folder')) await changeFolders({action:'remove',id:folder.id,destination,confirm:true});
 };
 by('folder-undo').onclick=async()=>{const token=by('folder-recovery').value;if(token && await confirmAction('Restore this folder operation? Document text is preserved. Later folder operations must be recovered first.','Restore filing'))await changeFolders({action:'restore',token});};
-let mergePicking=false, mergePicks=[], mergeDocuments=[], mergeOffset=0, contextTab=null;
+let mergePicking=false, mergePicks=[], mergeDocuments=[], mergeOffset=0, contextTab=null, mergePreviewGeneration=0, mergePreviewCheckpoint=null;
 let openTabs = (() => { try { return JSON.parse(store.get('write4d-tabs') || '[]'); } catch (_) { return []; } })();
 const closingTabs = new Set();
 const docsDialog = by('docs-library');
@@ -3972,15 +4014,16 @@ function renderTabs() {
       close.disabled = closingTabs.has(id);
       close.addEventListener('click', async event => {
         event.stopPropagation();
-        if (closingTabs.has(id)) return;
+        if (closingTabs.has(id)||draftMutationBlocked()) return;
         closingTabs.add(id);close.disabled = true;
         const selection = openSequence;
         try {
           if (draft?.id === id && !(await save())) return;
-          const doc = await apiJSON('/api/drafts/'+id);
           const index = openTabs.indexOf(id);
           if (index < 0) return;
-          const discarded = doc.title === 'Untitled' && !doc.text.trim();
+          // Closing a tab is navigation, not deletion. An empty saved record
+          // may have unsaved writing or a protected recovery copy elsewhere.
+          // Use explicit Trash to remove drafts, including untitled ones.
           if (draft?.id === id) {
             // Automatic next-tab selection must not override a newer explicit open.
             if (selection !== openSequence) return;
@@ -3993,19 +4036,9 @@ function renderTabs() {
               if (draft?.id === id) return;
             }
           }
-          if (discarded) {
-            if (draft?.id === id && dirty) { flash('Draft changed while closing. It stays open.');return; }
-            await apiJSON('/api/discard-empty',{id,revision:doc.revision});
-          }
           const at = openTabs.indexOf(id);
           if (at < 0) return;
           openTabs.splice(at, 1);
-          if (discarded && draft?.id === id) {
-            draft = null;dirty = false;
-            const drafts = await refreshList();
-            if (drafts.length) await openDraft(drafts[0].id);
-            else {loadEditor('');editor.contentEditable = 'false';}
-          }
           renderTabs();if (!openTabs.length) await showDocs();
         } catch (error) {
           flash(error.message || 'Could not close this tab. Try again.');
@@ -4238,11 +4271,12 @@ function jumpTo(position) {
 }
 
 let openSequence = 0;
-async function openDraft(id, canActivate = () => true) {
+async function openDraft(id, canActivate = () => true, operation = null) {
+  const available=()=>!nativeClosePending&&(!draftMutation||draftMutation===operation);
+  if(!available()||!canActivate())return;
   cancelArmedSuggestion();
-  if (!canActivate()) return;
   const request = ++openSequence;
-  const current = () => request === openSequence && canActivate();
+  const current = () => available()&&request === openSequence && canActivate();
   try {
     if (draft && !(await save())) {
       if (current() && !conflict) stripStatus.textContent = 'Could not save the current draft, so it stays open.';
@@ -4317,19 +4351,28 @@ function offerRestore() {
   let restoring=false,refreshRecovery=false;
   by('restore-yes').onclick = async () => {
     if(draft?.id!==sourceId || restoring)return;
+    const operation=beginDraftMutation('recovery');if(!operation)return;
+    const source=draft,story=activeStory?.id,sequence=openSequence,recovery=pendingRecovery;
+    const sameSource=()=>draft===source&&activeStory?.id===story&&openSequence===sequence&&pendingRecovery===recovery;
     restoring=true;
-    const restoreButton=by('restore-yes');restoreButton.disabled=true;
+    const restoreButton=by('restore-yes'),discardButton=by('restore-no');
+    restoreButton.disabled=discardButton.disabled=true;
     try {
     if(dirty && !await save()){flash('Save the current edits before restoring. Both recovery copies are kept.');return;}
+    if(!sameSource()||dirty||conflict){flash('The open draft changed. The original recovery copy is kept.');return;}
+    const checkpoint=editorCheckpoint();
     if (saved.revision !== draft.revision || (saved.local_only && !draft.local_only)) {
       const button = by('restore-yes');
       button.disabled = true;
       try {
         const created = await apiJSON('/api/recovery-copy',{id:sourceId,title:saved.title||'Untitled',
           text:saved.text,local_only:draft.local_only||saved.local_only});
-        resolved();
+        const unchanged=editorMatches(checkpoint);
+        resolved(); // exact original recovery is now durable in the new copy
+        const after=unchanged?editorCheckpoint():null;
         await refreshList();
-        if (draft?.id === sourceId) await openDraft(created.id);
+        if(after&&editorMatches(after)&&!dirty&&!conflict)
+          await openDraft(created.id,()=>editorMatches(after,false),operation);
         flash('Recovered into a separate draft. Both copies are saved.');
       } catch (error) {
         flash(error.message || 'Could not save the recovery copy. It remains in this browser.');
@@ -4351,11 +4394,11 @@ function offerRestore() {
       refreshRecovery=resolved();
     } else flash('The restored text could not be saved. Its recovery copy is kept.');
     } finally {
-      restoring=false;restoreButton.disabled=false;
-      if(refreshRecovery && draft?.id===sourceId)offerRestore();
+      restoring=false;restoreButton.disabled=discardButton.disabled=false;endDraftMutation(operation);
+      if(refreshRecovery && draft?.id===sourceId&&activeStory?.id===story)offerRestore();
     }
   };
-  by('restore-no').onclick = () => { if(resolved()){bar.hidden=true;offerRestore();} };
+  by('restore-no').onclick = () => { if(!restoring&&!draftMutationBlocked()&&draft?.id===sourceId&&resolved()){bar.hidden=true;offerRestore();} };
 }
 
 draftSelect.addEventListener('change', () => {
@@ -7015,7 +7058,7 @@ by('convert-note').addEventListener('click', async () => {
 
 // ---------- draft trash and Finder ----------
 async function changeSavedDraft(id, action, body, onSuccess, reportError = flash) {
-  if (app.inert || draft?.id !== id) return;
+  if (app.inert || draftMutationBlocked() || draft?.id !== id) return;
   ++openSequence;
   app.inert = true;
   try {
@@ -9455,7 +9498,7 @@ document.addEventListener('click', event => {
 
 tabScroller.addEventListener('scroll',updateTabFades);new ResizeObserver(updateTabFades).observe(tabScroller);
 tabScroller.addEventListener('wheel',e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){e.preventDefault();tabScroller.scrollLeft+=e.deltaY;}},{passive:false});
-document.addEventListener('keydown',e=>{if(e.ctrlKey&&e.key==='Tab'&&!document.querySelector('dialog[open]')){e.preventDefault();const i=openTabs.indexOf(draft?.id);if(openTabs.length)openDraft(openTabs[(i+(e.shiftKey?-1:1)+openTabs.length)%openTabs.length]);}if(e.key==='Escape'&&mergePicking){mergePicking=false;mergePicks=[];by('merge-hint').hidden=true;renderTabs();}});
+document.addEventListener('keydown',e=>{if(e.ctrlKey&&e.key==='Tab'&&!document.querySelector('dialog[open]')){e.preventDefault();const i=openTabs.indexOf(draft?.id);if(openTabs.length)openDraft(openTabs[(i+(e.shiftKey?-1:1)+openTabs.length)%openTabs.length]);}if(e.key==='Escape'&&mergePicking){mergePreviewGeneration++;mergePicking=false;mergePicks=[];by('merge-hint').hidden=true;renderTabs();}});
 // Keep the cue outside the writing card's overflow/stacking context.
 document.body.append(by('merge-hint'));
 function updateMergeCue() {
@@ -9474,7 +9517,9 @@ function updateMergeCue() {
 }
 window.addEventListener('resize',updateMergeCue);
 document.addEventListener('scroll',()=>{if(mergePicking)updateMergeCue();},true);
-by('merge-dialog').addEventListener('close',()=>{mergePicking=false;mergePicks=[];renderTabs();});
+by('merge-dialog').addEventListener('close',()=>{mergePreviewGeneration++;mergePreviewCheckpoint=null;mergePicking=false;mergePicks=[];renderTabs();});
+for(const id of ['merge-dialog','versions-dialog'])
+  by(id).addEventListener('cancel',event=>{if(draftMutationBlocked())event.preventDefault();});
 // Opening the dialog on pointer-down can retarget WebKit's later contextmenu
 // event onto its backdrop. Capture that event as well as the original tab event.
 document.addEventListener('contextmenu', event=>{
@@ -9528,15 +9573,26 @@ function chooseImport(plan){
   return new Promise(resolve=>dialog.onclose=()=>resolve({choice:dialog.returnValue||'cancel',target:selected}));
 }
 
-by('merge-docs').onclick=()=>{mergePicking=!mergePicking;mergePicks=[];by('merge-hint').hidden=!mergePicking;renderTabs();};
+by('merge-docs').onclick=()=>{if(draftMutationBlocked())return;mergePreviewGeneration++;mergePreviewCheckpoint=null;mergePicking=!mergePicking;mergePicks=[];by('merge-hint').hidden=!mergePicking;renderTabs();};
 async function pickMerge(id){
+  if(!mergePicking||draftMutationBlocked())return;
+  const generation=++mergePreviewGeneration;
+  if(mergePicks.includes(id))mergePicks=mergePicks.filter(x=>x!==id);else mergePicks.push(id);
+  const pair=mergePicks.slice(),story=activeStory?.id,startDraft=draft,sequence=openSequence;
+  const current=()=>generation===mergePreviewGeneration&&mergePicking&&!draftMutationBlocked()
+    &&activeStory?.id===story&&draft===startDraft&&openSequence===sequence
+    &&pair.length===2&&pair.every((id,index)=>id===mergePicks[index])&&mergePicks.length===2;
+  renderTabs();
   try{
-    if(mergePicks.includes(id))mergePicks=mergePicks.filter(x=>x!==id);else mergePicks.push(id);
-    renderTabs();if(mergePicks.length!==2)return;if(!await save())return;
-    mergeDocuments=await Promise.all(mergePicks.map(id=>apiJSON('/api/drafts/'+id)));
+    if(!current()||!await save()||!current()||!cleanEditor())return;
+    const checkpoint=editorCheckpoint();
+    const documents=await Promise.all(pair.map(id=>apiJSON('/api/drafts/'+id)));
+    if(!current()||!editorMatches(checkpoint)||!cleanEditor())return;
+    if(!documents.every((doc,index)=>doc.id===pair[index]))throw new Error('The merge documents changed. Select them again.');
+    mergeDocuments=documents;mergePreviewCheckpoint=checkpoint;
     mergePicking=false;updateMergeCue();by('merge-status').textContent='';
     renderMergePreview();selectMergePosition('end');by('merge-dialog').showModal();
-  }catch(error){flash(error.message);}
+  }catch(error){if(current())flash(error.message);}
 }
 let mergeBoundaryButtons=[],mergeBoundaryFocus=0,mergeMarkedBoundary=null;
 function mergeBoundaryTab(index){
@@ -9598,13 +9654,53 @@ function selectMergePosition(place,index=0,{reveal=false}={}){
 }
 by('merge-start').onclick=()=>selectMergePosition('start',0,{reveal:true});
 by('merge-end').onclick=()=>selectMergePosition('end',0,{reveal:true});
-by('merge-cancel').onclick=()=>by('merge-dialog').close();
-by('merge-apply').onclick=async()=>{const button=by('merge-apply');button.disabled=true;try{const [a,b]=mergeDocuments,result=await apiJSON('/api/merge',{first:a.id,second:b.id,first_revision:a.revision,second_revision:b.revision,offset:mergeOffset,offset_encoding:'utf-16',action:'archive'});by('merge-dialog').close();mergePicks=[];openTabs=openTabs.filter(id=>id!==b.id);dirty=false;await refreshList();await openDraft(a.id);const toast=by('merge-toast');toast.replaceChildren(document.createTextNode('Merged. '));toast.hidden=false;const undo=document.createElement('button');undo.textContent='Undo merge';undo.onclick=async()=>{try{if(!await save())return;await apiJSON('/api/merge/undo',{token:result.token});openTabs.push(b.id);await refreshList();await openDraft(a.id);toast.hidden=true;flash('Merge undone.');}catch(e){flash(e.message);}};toast.append(undo);const dismiss=document.createElement('button');dismiss.textContent='×';dismiss.setAttribute('aria-label','Dismiss merge confirmation');dismiss.onclick=()=>toast.hidden=true;toast.append(dismiss);}catch(e){by('merge-status').textContent=e.message;}finally{button.disabled=false;}};
+by('merge-cancel').onclick=()=>{if(!draftMutationBlocked())by('merge-dialog').close();};
+by('merge-apply').onclick=async()=>{
+  const checkpoint=mergePreviewCheckpoint,[a,b]=mergeDocuments,offset=mergeOffset;
+  if(!a||!b||!by('merge-dialog').open||!editorMatches(checkpoint)||!cleanEditor()){
+    by('merge-status').textContent='The editor or selection changed. Close this preview and select the drafts again.';return;
+  }
+  const operation=beginDraftMutation('merge');if(!operation)return;
+  const button=by('merge-apply');button.disabled=true;by('merge-cancel').disabled=true;
+  let acknowledged=false;
+  try{
+    if(!await save()||!editorMatches(checkpoint)||!cleanEditor()||!by('merge-dialog').open)return;
+    const result=await apiJSON('/api/merge',{first:a.id,second:b.id,first_revision:a.revision,second_revision:b.revision,offset,offset_encoding:'utf-16',action:'archive'});
+    acknowledged=true;by('merge-dialog').close();mergePicks=[];openTabs=openTabs.filter(id=>id!==b.id);
+    const toast=by('merge-toast');toast.replaceChildren(document.createTextNode('Merged. '));toast.hidden=false;
+    const undo=document.createElement('button');undo.textContent='Undo merge';
+    undo.onclick=async()=>{
+      const job=beginDraftMutation('undo merge');if(!job)return;undo.disabled=true;
+      let undone=false;
+      try{
+        const initial=editorCheckpoint();
+        if(job.story!==operation.story||!await save()||!cleanEditor()
+          ||draft!==initial.draft||openSequence!==initial.sequence||activeStory?.id!==initial.story
+          ||titleInput.value!==initial.title||readEditor().text!==initial.text)return;
+        const before=editorCheckpoint();
+        await apiJSON('/api/merge/undo',{token:result.token});undone=true;
+        openTabs.push(b.id);toast.hidden=true;
+        await refreshList();
+        const reloaded=await reloadMutationResult(a.id,before,job,[a.id,b.id]);
+        flash(reloaded?'Merge undone.':'Merge undone. Current writing was left open; review the Library.');
+      }catch(error){flash(undone?'Merge undo saved, but the Library could not refresh.':error.message+' Check the Library before retrying.');}
+      finally{undo.disabled=undone;endDraftMutation(job);}
+    };
+    toast.append(undo);const dismiss=document.createElement('button');dismiss.textContent='×';dismiss.setAttribute('aria-label','Dismiss merge confirmation');dismiss.onclick=()=>toast.hidden=true;toast.append(dismiss);
+    await refreshList();
+    const reloaded=await reloadMutationResult(a.id,checkpoint,operation,[a.id,b.id]);
+    if(!reloaded)flash('Merge saved. Current writing was left open; review the Library.');
+  }catch(error){
+    preserveChangedEditor(checkpoint,[a.id,b.id]);
+    const message=acknowledged?'Merge saved, but the Library could not refresh.':error.message+' Check the Library before retrying.';
+    if(by('merge-dialog').open)by('merge-status').textContent=message;else flash(message);
+  }finally{button.disabled=false;by('merge-cancel').disabled=false;endDraftMutation(operation);}
+};
 let versionSession=null,versionSessionNumber=0,versionPreviewNumber=0,versionPreviewRequest=null,loadedVersionPreview=null,versionRestoreBusy=false;
 function closeVersionSession(){versionSession=null;loadedVersionPreview=null;versionPreviewNumber++;versionPreviewRequest?.abort();versionPreviewRequest=null;by('version-restore').disabled=true;}
 async function showVersions(){
   try{
-    const id=draft?.id;if(!id||versionRestoreBusy||!await save()||draft?.id!==id)return;
+    const id=draft?.id;if(!id||draftMutationBlocked()||versionRestoreBusy||!await save()||draft?.id!==id||draftMutationBlocked()||!cleanEditor())return;
     closeActionMenus();closeVersionSession();
     const session={number:++versionSessionNumber,draftId:id,revision:draft.revision,title:draft.title};versionSession=session;
     by('version-list').replaceChildren();by('version-preview').textContent='';by('version-status').textContent='Loading versions…';
@@ -9635,20 +9731,32 @@ async function previewVersion(){
   }catch(error){if(error.name==='AbortError'||request!==versionPreviewNumber||versionSession!==session)return;by('version-status').textContent=error.message;}
 }
 by('open-versions').onclick=showVersions;by('version-list').onchange=previewVersion;
-by('version-close').onclick=()=>by('versions-dialog').close();by('versions-dialog').addEventListener('close',closeVersionSession);
+by('version-close').onclick=()=>{if(!draftMutationBlocked())by('versions-dialog').close();};by('versions-dialog').addEventListener('close',closeVersionSession);
 by('version-restore').onclick=async()=>{
   const preview=loadedVersionPreview,session=versionSession;
-  if(versionRestoreBusy||!preview||preview.session!==session||by('version-list').value!==preview.version)return;
-  versionRestoreBusy=true;by('version-list').disabled=true;by('version-restore').disabled=true;
+  if(versionRestoreBusy||!preview||preview.session!==session||by('version-list').value!==preview.version||!by('versions-dialog').open||!cleanEditor())return;
+  const operation=beginDraftMutation('version restore');if(!operation)return;
+  const checkpoint=editorCheckpoint();
+  versionRestoreBusy=true;by('version-list').disabled=true;by('version-restore').disabled=true;by('version-close').disabled=true;
+  let acknowledged=false;
   try{
-    if(draft?.id!==session.draftId)throw new Error('The open document changed. Reopen Versions for the document you want.');
+    if(draft?.id!==session.draftId||draft.revision!==session.revision)throw new Error('The open document changed. Reopen Versions for the document you want.');
     if(!await confirmAction('Restore '+friendlyVersionDate(preview.version)+' in “'+session.title+'”? The current text is saved as a version first.','Restore'))return;
-    if(versionSession!==session||loadedVersionPreview!==preview||by('version-list').value!==preview.version||draft?.id!==session.draftId)throw new Error('The selected preview changed. Review it again before restoring.');
+    if(versionSession!==session||loadedVersionPreview!==preview||by('version-list').value!==preview.version
+      ||!by('versions-dialog').open||!editorMatches(checkpoint)||!cleanEditor())
+      throw new Error('The selected preview or draft changed. Review it again before restoring.');
     await apiJSON('/api/drafts/'+session.draftId+'/restore',{version:preview.version,revision:session.revision,preview_digest:preview.digest});
-    by('versions-dialog').close();
-    if(draft?.id===session.draftId){dirty=false;await openDraft(session.draftId);}
-  }catch(error){by('version-status').textContent=error.message;}
-  finally{versionRestoreBusy=false;by('version-list').disabled=false;by('version-restore').disabled=!loadedVersionPreview||versionSession!==session;}
+    acknowledged=true;by('versions-dialog').close();
+    if(!await reloadMutationResult(session.draftId,checkpoint,operation,[session.draftId]))
+      flash('Version restored on disk. Current writing was left open; review it before continuing.');
+  }catch(error){
+    preserveChangedEditor(checkpoint,[session.draftId]);
+    const message=acknowledged?'Version restored, but the editor could not refresh.':error.message+' Check Versions before retrying.';
+    if(by('versions-dialog').open)by('version-status').textContent=message;else flash(message);
+  }finally{
+    versionRestoreBusy=false;by('version-list').disabled=false;by('version-close').disabled=false;
+    by('version-restore').disabled=!loadedVersionPreview||versionSession!==session;endDraftMutation(operation);
+  }
 };
 
 function normalizedDailyGoal(value) {
@@ -10762,6 +10870,7 @@ async function enterStory(id,name){
  if(storyWrite)return;
  storyWrite=true;q('story-new').disabled=true;
  try{
+   if(draftMutationBlocked())throw Error('Finish the current draft operation before switching stories.');
    if(conflict || pendingRecovery)throw Error('Return to writing and resolve the recovery notice first.');
    if(dirty && !await confirmAction('Save your edits before changing stories?','Save and open'))return;
    if(importInProgress||wait)throw Error('Finish the current library operation before switching.');
@@ -10769,7 +10878,7 @@ async function enterStory(id,name){
    if(!storyDlg.open)return;
    window.dispatchEvent(new Event('astra-leave'));
    if(name)id=(await apiJSON('/api/stories',{name})).id;
-   if(!storyDlg.open || dirty || conflict || pendingRecovery)return;
+   if(!storyDlg.open || dirty || conflict || pendingRecovery||draftMutationBlocked())return;
    localStorage.setItem('astra-active',id);
    location.reload();
  }catch(err){storyReport(err.message);}
@@ -11091,11 +11200,13 @@ dlg.addEventListener('keydown',e=>{
 // an implicit unload. The shell closes its parent lease only on true.
 (() => {
   let preparing=false;
-  window.__PROSEFORM_NATIVE_CANCEL_CLOSE__=()=>{document.documentElement.inert=false;};
+  window.__PROSEFORM_NATIVE_CANCEL_CLOSE__=()=>{nativeClosePending=false;document.documentElement.inert=false;};
   window.__PROSEFORM_NATIVE_PREPARE_CLOSE__=async()=>{
     if(!publicSourceMode||window.__PROSEFORM_NATIVE__!==true||preparing)return false;
     preparing=true;
     try{
+      if(draftMutationBlocked())throw new Error('Finish the current draft operation before closing.');
+      nativeClosePending=true;
       if(conflict||pendingRecovery)throw new Error('Resolve the draft conflict or recovery copy before closing.');
       if(!await save())throw new Error('Save the draft before closing. This window remains open.');
       if(noteDialog.open && !noteSave.closableCleanly() && !await noteSave.flush(true))throw new Error('Finish or cancel the Storyboard note before closing.');
@@ -11105,6 +11216,7 @@ dlg.addEventListener('keydown',e=>{
       // The user may have typed while a planning save was awaited. Check
       // the latest revision again and only then prevent another edit.
       if(!await save()||dirty||conflict||pendingRecovery)throw new Error('Current writing is not fully saved.');
+      if(draftMutation)throw new Error('Finish the current draft operation before closing.');
       if(noteDialog.open && !noteSave.closableCleanly())throw new Error('Finish the current Storyboard note before closing.');
       if(historyEventDialog.open && !historySave.closableCleanly())throw new Error('Finish the current Timeline event before closing.');
       if(visionBusy||visionAttaching||(reference.open&&referenceFingerprint()!==referenceBaseline))throw new Error('Finish the current image reference before closing.');
@@ -11116,7 +11228,7 @@ dlg.addEventListener('keydown',e=>{
     }catch(error){
       if(typeof flash==='function')flash(error.message||'Could not save. Proseform remains open.');
       return false;
-    }finally{preparing=false;}
+    }finally{preparing=false;if(!document.documentElement.inert)nativeClosePending=false;}
   };
 })();
 </script>
