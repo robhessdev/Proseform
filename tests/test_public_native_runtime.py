@@ -27,7 +27,7 @@ SOURCE=Path(__file__).resolve().parents[1]
 READY_TIMEOUT_SECONDS=35
 # Instrument only the synthetic child. The production entrypoint, full demo,
 # startup deadline and readiness record remain unchanged.
-CHILD=r"""import faulthandler,sys,time
+CHILD=r"""import faulthandler,socket,sys,time
 from pathlib import Path
 started=time.monotonic()
 def mark(name):
@@ -48,6 +48,10 @@ faulthandler.dump_traceback_later(15,repeat=True,file=sys.stderr)
 try:
     import proseform_public as public
     mark("import.end")
+    # Neither native startup nor requests need reverse DNS for a literal bind.
+    def reject_reverse_dns(*args,**kwargs):
+        raise AssertionError("Unexpected reverse DNS in public native fixture")
+    socket.getfqdn=reject_reverse_dns
     public.NativeLease.__init__=traced("lease.frame",public.NativeLease.__init__)
     public.NativeLease.start=traced("lease.watch",public.NativeLease.start)
     public.PublicServer.__init__=traced("port",public.PublicServer.__init__)

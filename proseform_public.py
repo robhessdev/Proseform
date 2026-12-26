@@ -18,6 +18,7 @@ import sys
 import time
 from http.server import ThreadingHTTPServer
 from pathlib import Path
+from socketserver import TCPServer
 from threading import Event, Lock, Thread
 from urllib.parse import parse_qs, urlsplit
 from uuid import uuid4
@@ -252,6 +253,14 @@ def secure_handler(router,session):
 class PublicServer(ThreadingHTTPServer):
     # Wait for in-flight local saves when normal Ctrl+C closes the server.
     daemon_threads=False
+    def server_bind(self):
+        # HTTPServer.server_bind performs a reverse DNS lookup. This server
+        # accepts only the precise IPv4 loopback literal, so bind directly
+        # through TCPServer and use the literal server name instead.
+        if self.server_address[0]!='127.0.0.1':
+            raise ValueError('The public server requires IPv4 loopback.')
+        TCPServer.server_bind(self)
+        self.server_name,self.server_port=self.server_address[:2]
     def handle_error(self,request,client_address):
         print('A local request could not complete. Retry it in Proseform; no request details were logged.',file=sys.stderr)
 

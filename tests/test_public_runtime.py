@@ -65,6 +65,32 @@ class PublicRuntimeTests(unittest.TestCase):
             return match[1].decode()
         return model,session,call,authorize,router
 
+    def test_literal_loopback_bind_needs_no_reverse_dns_and_keeps_opening_gate(self):
+        with patch('socket.getfqdn',side_effect=AssertionError('Unexpected reverse DNS')) as lookup:
+            with PublicServer(('127.0.0.1',0),None) as bound:
+                self.assertEqual(bound.server_address,('127.0.0.1',bound.server_port))
+                self.assertEqual(bound.socket.getsockname(),bound.server_address)
+                self.assertEqual(bound.server_name,'127.0.0.1')
+                self.assertGreater(bound.server_port,0)
+            _,_,call,authorize,_=self.server()
+            self.assertEqual(call('GET','/')[0],200)
+            self.assertEqual(call('GET','/api/drafts',story=self.a)[0],403)
+            cap=authorize()
+            self.assertEqual(call('GET','/app',cap=cap,headers={'Host':'localhost'})[0],403)
+            self.assertEqual(call('GET','/api/drafts/'+self.doc['id'],story=self.b,cap=cap)[0],400)
+            status,data,_=call('GET','/api/drafts/'+self.doc['id'],story=self.a,cap=cap)
+            self.assertEqual(status,200)
+            self.assertEqual(json.loads(data)['text'],'SYNTHETIC PRIVATE FIXTURE TEXT')
+            lookup.assert_not_called()
+
+    def test_literal_loopback_bind_rejects_other_addresses_before_socket_bind(self):
+        for host in ('','localhost','0.0.0.0','127.0.0.2','::1','192.0.2.1'):
+            with self.subTest(host=host):
+                with patch('socketserver.TCPServer.server_bind') as bind:
+                    with self.assertRaises(ValueError):
+                        PublicServer((host,0),None)
+                    bind.assert_not_called()
+
     def test_one_time_origin_bound_open_and_every_sensitive_route_requires_capability(self):
         model,session,call,authorize,_=self.server()
         code=session.opening_code()
