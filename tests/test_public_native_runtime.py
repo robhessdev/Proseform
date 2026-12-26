@@ -25,18 +25,107 @@ SOURCE=Path(__file__).resolve().parents[1]
 # Match the native shell's real first-launch deadline (35 seconds). On hosted
 # macOS, the durable fixture seed can take longer than ten seconds.
 READY_TIMEOUT_SECONDS=35
-CHILD="""from pathlib import Path
-import sys
-from proseform_public import run_native
-raise SystemExit(run_native(0,expected_root=Path(sys.argv[1]),port=0))
+# Instrument only the synthetic child. The production entrypoint, full demo,
+# startup deadline and readiness record remain unchanged.
+CHILD=r"""import faulthandler,sys,time
+from pathlib import Path
+started=time.monotonic()
+def mark(name):
+    print(f"PF_NATIVE_DIAG child {name} {time.monotonic()-started:.3f}s",file=sys.stderr,flush=True)
+def traced(name,fn):
+    def call(*args,**kwargs):
+        mark(name+".begin")
+        try:
+            value=fn(*args,**kwargs)
+        except BaseException:
+            mark(name+".failed")
+            raise
+        mark(name+".end")
+        return value
+    return call
+mark("import.begin")
+faulthandler.dump_traceback_later(15,repeat=True,file=sys.stderr)
+try:
+    import proseform_public as public
+    mark("import.end")
+    public.NativeLease.__init__=traced("lease.frame",public.NativeLease.__init__)
+    public.NativeLease.start=traced("lease.watch",public.NativeLease.start)
+    public.PublicServer.__init__=traced("port",public.PublicServer.__init__)
+    public.prepare_profile=traced("profile",public.prepare_profile)
+    public.LibraryLock.__enter__=traced("library.lock",public.LibraryLock.__enter__)
+    public.initialize_stories=traced("stories",public.initialize_stories)
+    public.project_handler=traced("router",public.project_handler)
+    def full_seed(store):
+        from proseform_demo import seed_demo
+        return traced("seed.full",seed_demo)(store)
+    def tiny_seed(store):
+        first=store.list()[0]["id"]
+        store.save(first,"Fictional diagnostic","Synthetic diagnostic text only.",0)
+        return first
+    def ready(line):
+        mark("ready.emit")
+        print(line,flush=True)
+        mark("ready.sent")
+        faulthandler.cancel_dump_traceback_later()
+    seed=full_seed if len(sys.argv)==2 else traced("seed.tiny",tiny_seed)
+    mark("run.begin")
+    raise SystemExit(public.run_native(0,expected_root=Path(sys.argv[1]),port=0,seed=seed,ready=ready))
+finally:
+    faulthandler.cancel_dump_traceback_later()
 """
-PARENT="""import subprocess,sys,time
-child=subprocess.Popen([sys.executable,'-c',sys.argv[1],sys.argv[2]],stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL,close_fds=True)
-child.stdin.write(('PFPUBLIC1 '+sys.stdin.readline().strip()+'\\n').encode());child.stdin.flush()
+PARENT=r"""import subprocess,sys,time
+started=time.monotonic()
+def mark(name):
+    print(f"PF_NATIVE_DIAG parent {name} {time.monotonic()-started:.3f}s",file=sys.stderr,flush=True)
+mark("spawn.begin")
+# Inherit the test's temporary diagnostic file instead of suppressing the
+# grandchild's stderr or creating an undrained pipe.
+child=subprocess.Popen([sys.executable,'-c',sys.argv[1],sys.argv[2]],stdin=subprocess.PIPE,stdout=subprocess.PIPE,close_fds=True)
+mark("spawn.end")
+child.stdin.write(('PFPUBLIC1 '+sys.stdin.readline().strip()+'\n').encode());child.stdin.flush()
+mark("lease.sent")
 line=child.stdout.readline().decode().strip()
+mark("ready.received")
 print(line,flush=True);print(child.pid,flush=True)
+mark("ready.forwarded")
 while True:time.sleep(1)
 """
+
+
+def sanitized_diagnostics(handle):
+    """Only fixed stage names and stack frame basename/line/function escape
+    the private temporary stderr; never echo raw exception text, locals,
+    profile paths, tokens, story IDs, environment or arbitrary output."""
+    raw=os.pread(handle.fileno(),65536,0).decode("utf-8",errors="replace")
+    safe=[]
+    for line in raw.splitlines():
+        if re.fullmatch(r"PF_NATIVE_DIAG (?:child|parent) [a-z.]+ \d+\.\d{3}s",line):
+            safe.append(line)
+        elif re.fullmatch(r"Timeout \(0:00:15\)!",line):
+            safe.append("PF_NATIVE_DIAG traceback timer")
+        else:
+            frame=re.fullmatch(r'\s*File "([^"]+)", line (\d+) in ([A-Za-z_<>.]+)',line)
+            if frame:
+                basename=Path(frame[1]).name
+                if re.fullmatch(r"[A-Za-z0-9_.<>-]{1,100}",basename):
+                    safe.append(f"  {basename}:{frame[2]} {frame[3]}")
+    return "\n".join(safe[-100:]) or "PF_NATIVE_DIAG no recognized stage or stack records"
+
+
+
+def readiness_line(process):
+    deadline=time.monotonic()+READY_TIMEOUT_SECONDS
+    record=bytearray()
+    fd=process.stdout.fileno()
+    while len(record)<256:
+        remaining=deadline-time.monotonic()
+        if remaining<=0 or not select.select([fd],[],[],remaining)[0]:
+            return None,"timeout"
+        byte=os.read(fd,1)
+        if not byte:return None,"eof"
+        record.extend(byte)
+        if byte==b"\n":return record.decode("ascii",errors="replace").strip(),"line"
+    return None,"overlong"
 
 
 class NativeRuntimeTests(unittest.TestCase):
@@ -48,34 +137,82 @@ class NativeRuntimeTests(unittest.TestCase):
     @staticmethod
     def token():return secrets.token_urlsafe(32)
 
+    _diagnostic_probe_ran=False
+
+    def diagnostic_file(self):
+        handle=tempfile.TemporaryFile(mode="w+b",dir=self.temp)
+        self.addCleanup(handle.close)
+        return handle
+
     def start(self,root=None):
         root=self.root if root is None else root
+        diagnostic=self.diagnostic_file()
         child=subprocess.Popen([sys.executable,'-c',CHILD,str(root)],cwd=SOURCE,
-                               stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,close_fds=True)
+                               stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=diagnostic,
+                               close_fds=True,start_new_session=True)
         self.addCleanup(self.terminate,child)
         token=self.token();child.stdin.write(NATIVE_FRAME+token.encode()+b'\n');child.stdin.flush()
-        port,ident=self.read_ready(child)
+        port,ident=self.read_ready(child,diagnostic)
         return child,token,port,ident
 
-    def read_ready(self,process):
+    def read_ready(self,process,diagnostic,*,group=False):
         started=time.monotonic()
-        self.assertTrue(select.select([process.stdout],[],[],READY_TIMEOUT_SECONDS)[0],
-                        f'Timed out waiting for native backend after {READY_TIMEOUT_SECONDS}s (exit={process.poll()})')
-        line=process.stdout.readline().decode().strip()
+        line,outcome=readiness_line(process)
+        if line is None:
+            status=process.poll()
+            print(sanitized_diagnostics(diagnostic),flush=True)
+            # Finish only the exact failed isolated fixture before the tiny
+            # comparison, so diagnostics do not compete with the hung child.
+            self.terminate(process,group=group)
+            if outcome=="timeout":
+                try:self.probe_tiny_once()
+                except (OSError,ValueError,subprocess.SubprocessError):
+                    print("PF_NATIVE_DIAG tiny probe unavailable",flush=True)
+            self.fail(f'No complete native readiness record ({outcome}, deadline={READY_TIMEOUT_SECONDS}s, exit={status})')
         print(f'Native fixture readiness: {time.monotonic()-started:.2f}s',flush=True)
         match=re.fullmatch(r'PROSEFORM_READY http://127\.0\.0\.1:(\d+)/ ([0-9a-f]{32})',line)
+        if match is None:print(sanitized_diagnostics(diagnostic),flush=True)
         self.assertIsNotNone(match,'Missing native readiness record')
         return int(match.group(1)),match.group(2)
 
+    def probe_tiny_once(self):
+        # A separate diagnostic after an already failing full-startup test;
+        # never substitutes for it, changes its timeout or masks failure.
+        if type(self)._diagnostic_probe_ran:return
+        type(self)._diagnostic_probe_ran=True
+        diagnostic=self.diagnostic_file()
+        child=subprocess.Popen([sys.executable,'-c',CHILD,str(self.temp/'tiny-diagnostic'),'tiny'],
+                               cwd=SOURCE,stdin=subprocess.PIPE,stdout=subprocess.PIPE,
+                               stderr=diagnostic,close_fds=True,start_new_session=True)
+        started=time.monotonic()
+        try:
+            child.stdin.write(NATIVE_FRAME+self.token().encode()+b'\n');child.stdin.flush()
+            line,outcome=readiness_line(child)
+            ready=line is not None and bool(re.fullmatch(r'PROSEFORM_READY http://127\.0\.0\.1:(\d+)/ ([0-9a-f]{32})',line))
+            print(f"PF_NATIVE_DIAG tiny readiness={ready} outcome={outcome} elapsed={time.monotonic()-started:.3f}s",flush=True)
+        except (OSError,ValueError):
+            print("PF_NATIVE_DIAG tiny probe error",flush=True)
+        finally:
+            print(sanitized_diagnostics(diagnostic),flush=True)
+            self.terminate(child)
+
     @staticmethod
-    def terminate(child):
+    def terminate(child,*,group=False):
+        if getattr(child,"_pf_terminated",False):return
         if child.poll() is None:
             if child.stdin and not child.stdin.closed:child.stdin.close()
             try:child.wait(timeout=8)
             except subprocess.TimeoutExpired:
                 child.kill();child.wait(timeout=3)
+        if group:
+            # The parent-death simulation owns a dedicated session. If its
+            # readiness failed before the child PID was forwarded, the
+            # grandchild must not remain as an orphan fixture.
+            try:os.killpg(child.pid,signal.SIGKILL)
+            except ProcessLookupError:pass
         for stream in (child.stdin,child.stdout,child.stderr):
             if stream and not stream.closed:stream.close()
+        child._pf_terminated=True
 
     def request(self,port,method,path,body=None,*,cap=None,story=None,headers=None):
         connection=http.client.HTTPConnection('127.0.0.1',port,timeout=3)
@@ -181,11 +318,13 @@ class NativeRuntimeTests(unittest.TestCase):
 
     def test_parent_death_releases_port_and_library_lock_with_archive(self):
         token=self.token()
+        diagnostic=self.diagnostic_file()
         parent=subprocess.Popen([sys.executable,'-c',PARENT,CHILD,str(self.root)],cwd=SOURCE,
-                                stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,close_fds=True)
+                                stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=diagnostic,
+                                close_fds=True,start_new_session=True)
         parent.stdin.write((token+'\n').encode());parent.stdin.flush()
-        self.addCleanup(self.terminate,parent)
-        port,_=self.read_ready(parent);pid=int(parent.stdout.readline())
+        self.addCleanup(self.terminate,parent,group=True)
+        port,_=self.read_ready(parent,diagnostic,group=True);pid=int(parent.stdout.readline())
         p=Projects(self.root/'Library/Stories',strict=True);story=p.catalog[0]['id'];draft=p.catalog[0]['first']
         body={'title':'Before parent death','text':'Recoverable fictional sentence.','revision':0}
         self.assertEqual(self.request(port,'POST','/api/drafts/'+draft+'/save',body,cap=token,story=story)[0],200)
