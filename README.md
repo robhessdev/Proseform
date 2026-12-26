@@ -2,7 +2,10 @@
 
 Proseform is a local-first fiction writing workspace. Organize independent stories, write and recover drafts, and use local planning tools without creating an account or connecting a cloud service.
 
-This is an early **source-only developer beta**, not a finished production release. Keep an independent copy of important writing while trying it. A separate [native Mac local-review build guide](macos/README.md) is included for developers; no notarized installer or mobile app is available yet.
+> [!IMPORTANT]
+> **Experimental beta.** Proseform is under active testing. Keep independent backups of your writing and do not use it as the sole copy of an important manuscript yet.
+
+This is a source-only developer beta, not a finished production release. A separate [native Mac local-review build guide](macos/README.md) is included for developers; no notarized installer or mobile app is available yet.
 
 **Platform and display:** Tested on an Apple Silicon Mac (macOS 27.3) with a desktop Chromium browser. The screenshots below show the desktop layout. Intel Macs, older macOS versions, Windows, Linux, other browsers and mobile displays have not yet been verified.
 
