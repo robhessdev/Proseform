@@ -1,5 +1,8 @@
 # Proseform Open — Mac local review build
 
+> [!IMPORTANT]
+> **Experimental beta.** Proseform is under active testing. Keep independent backups of your writing and do not use this review build as the sole copy of an important manuscript yet.
+
 The browser source beta can run without a native build. This folder adds a minimal Apple Silicon Mac wrapper for local review; it does not contain a previously installed private app or an official downloadable release.
 
 ## Build a local review app
